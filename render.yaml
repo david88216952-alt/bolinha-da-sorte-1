@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bolinha-da-sorte-2
+    name: bolinha-da-sorte-1
     runtime: node
     plan: free
     region: oregon
