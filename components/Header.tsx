@@ -174,14 +174,14 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Faixa Fina "AO VIVO" (Ticker Discreto Abaixo do Cabeçalho) */}
-        <div className="w-full bg-[#070B12] text-slate-300 border-b border-slate-800/80 py-1 px-3 overflow-hidden">
+        {/* Faixa Fina "AO VIVO" (Ticker Discreto Abaixo do Cabeçalho com Suporte Perfeito Dual-Theme) */}
+        <div className="w-full bg-[#F5F5F7] dark:bg-[#0D1117] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-neutral-800/80 py-1 px-3 overflow-hidden transition-colors">
           <div className="max-w-6xl mx-auto flex items-center justify-center text-[10px] sm:text-xs font-medium gap-2 truncate">
-            <span className="flex items-center gap-1 text-[#10B981] font-bold shrink-0">
+            <span className="flex items-center gap-1 text-emerald-700 dark:text-[#10B981] font-bold shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
               AO VIVO
             </span>
-            <span className="text-slate-500">•</span>
+            <span className="text-slate-400 dark:text-slate-600">•</span>
             <span className="truncate">
               ⚡ Cotas de 0000 a 9999 • Baixa automática via Pix em tempo real • Auditoria oficial pela Loteria Federal
             </span>
