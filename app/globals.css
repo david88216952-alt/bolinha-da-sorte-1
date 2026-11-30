@@ -3,14 +3,14 @@
 
 @layer base {
   :root {
-    --primary: #0E7A3E;
-    --primary-hover: #16A34A;
-    --primary-light: #E8F5E9;
-    --bg-page: #F5F5F7;
-    --surface-card: #FFFFFF;
-    --text-main: #1D1D1F;
-    --text-muted: #6E6E73;
-    --border-subtle: #E5E5EA;
+    --primary: #10B981;
+    --primary-hover: #0E7A3E;
+    --primary-light: rgba(16, 185, 129, 0.15);
+    --bg-page: #000000;
+    --surface-card: #16181D;
+    --text-main: #FFFFFF;
+    --text-muted: #A1A1A6;
+    --border-subtle: #242731;
   }
 
   .dark {

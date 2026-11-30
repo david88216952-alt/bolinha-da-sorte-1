@@ -14,7 +14,6 @@ import {
   Zap,
 } from "lucide-react";
 import AuthModal from "./AuthModal";
-import ThemeToggle from "./ThemeToggle";
 import BrandLogo from "./BrandLogo";
 
 interface UserProfile {
@@ -83,7 +82,7 @@ export default function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 transition-colors duration-200">
         {/* Barra Superior Principal Translúcida */}
-        <div className="w-full bg-white/85 dark:bg-[#000000]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-neutral-800/80 shadow-xs">
+        <div className="w-full bg-[#000000]/90 backdrop-blur-xl border-b border-neutral-800/80 shadow-xs">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
             {/* 1. Logotipo Oficial Bolinha da Sorte */}
             <BrandLogo href="/" size="md" />
@@ -98,8 +97,8 @@ export default function Header() {
                     href={link.href}
                     className={`text-xs md:text-sm font-medium transition-colors px-2.5 py-1.5 rounded-full ${
                       active
-                        ? "text-[#10B981] font-bold bg-emerald-50 dark:bg-emerald-950/40"
-                        : "text-slate-600 dark:text-neutral-300 hover:text-slate-950 dark:hover:text-white"
+                        ? "text-[#10B981] font-bold bg-emerald-950/40"
+                        : "text-neutral-300 hover:text-white"
                     }`}
                   >
                     {link.label}
@@ -108,16 +107,14 @@ export default function Header() {
               })}
             </nav>
 
-            {/* 3. Ações à Direita: Tema + Botão Pílula */}
+            {/* 3. Ações à Direita: Botão Pílula */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <ThemeToggle />
-
               {user ? (
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-all hover:shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-emerald-950/50 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-all hover:shadow-sm cursor-pointer"
                   >
                     <div className="w-5 h-5 rounded-full bg-[#10B981] text-white flex items-center justify-center text-[10px] font-black">
                       {user.fullName.substring(0, 1).toUpperCase()}
@@ -129,10 +126,10 @@ export default function Header() {
 
                   {/* Dropdown Menu Usuário */}
                   {userMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-2xl shadow-2xl p-2 z-50 text-slate-900 dark:text-white">
-                      <div className="px-3 py-2 border-b border-slate-100 dark:border-neutral-800">
+                    <div className="absolute right-0 mt-2 w-56 bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl p-2 z-50 text-white">
+                      <div className="px-3 py-2 border-b border-neutral-800">
                         <p className="text-xs font-bold truncate">{user.fullName}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-neutral-400 truncate">
+                        <p className="text-[11px] text-neutral-400 truncate">
                           {user.email}
                         </p>
                       </div>
@@ -140,7 +137,7 @@ export default function Header() {
                       <Link
                         href="/minhas-compras"
                         onClick={() => setUserMenuOpen(false)}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-xl transition-colors mt-1"
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-300 hover:bg-neutral-800 rounded-xl transition-colors mt-1"
                       >
                         <ShoppingBag className="w-4 h-4 text-[#10B981]" />
                         <span>Minhas Compras</span>
@@ -149,7 +146,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl transition-colors mt-1 cursor-pointer"
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-red-400 hover:bg-red-950/30 rounded-xl transition-colors mt-1 cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sair da Conta</span>
@@ -174,22 +171,8 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Faixa Fina "AO VIVO" (Ticker Discreto Abaixo do Cabeçalho com Suporte Perfeito Dual-Theme) */}
-        <div className="w-full bg-[#F5F5F7] dark:bg-[#0D1117] text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-neutral-800/80 py-1 px-3 overflow-hidden transition-colors">
-          <div className="max-w-6xl mx-auto flex items-center justify-center text-[10px] sm:text-xs font-medium gap-2 truncate">
-            <span className="flex items-center gap-1 text-emerald-700 dark:text-[#10B981] font-bold shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
-              AO VIVO
-            </span>
-            <span className="text-slate-400 dark:text-slate-600">•</span>
-            <span className="truncate">
-              ⚡ Cotas de 0000 a 9999 • Baixa automática via Pix em tempo real • Auditoria oficial pela Loteria Federal
-            </span>
-          </div>
-        </div>
-
         {/* Linha Secundária Mobile (< 640px): 4 Links Visíveis sem cortes */}
-        <div className="sm:hidden w-full bg-white/95 dark:bg-[#000000]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-neutral-800/80 px-2 py-1.5">
+        <div className="sm:hidden w-full bg-[#000000]/95 backdrop-blur-md border-b border-neutral-800/80 px-2 py-1.5">
           <div className="grid grid-cols-4 text-center">
             {mobileNavLinks.map((link) => {
               const active = pathname === link.href;
@@ -201,7 +184,7 @@ export default function Header() {
                   className={`flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold transition-colors ${
                     active
                       ? "text-[#10B981]"
-                      : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
+                      : "text-neutral-400 hover:text-white"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 mb-0.5" />
