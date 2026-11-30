@@ -21,7 +21,7 @@ export default function ClientLayoutShell({
   return (
     <>
       <Header />
-      <main className="flex-1 w-full pt-20">{children}</main>
+      <main className="flex-1 w-full pt-28 sm:pt-24">{children}</main>
       <Footer />
     </>
   );

@@ -82,10 +82,6 @@ export default function Footer() {
             <Link href="/ajuda" className="text-xs hover:text-white transition-colors">
               Dúvidas Frequentes (FAQ)
             </Link>
-            <Link href="/admin/login" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1 mt-1">
-              <Lock className="w-3 h-3 text-neutral-600" />
-              <span>Acesso Administrativo</span>
-            </Link>
           </div>
 
           {/* Contact / Help */}
