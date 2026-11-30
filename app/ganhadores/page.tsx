@@ -42,39 +42,39 @@ export default function GanhadoresPage() {
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 text-neutral-800 hover:text-neutral-950 text-xs sm:text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-xs sm:text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar ao Início</span>
         </Link>
-        <span className="text-xs text-neutral-500 font-medium">
+        <span className="text-xs text-neutral-400 font-medium">
           Resultados Oficiais
         </span>
       </div>
 
       {/* Header Banner */}
       <section className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-xs font-black uppercase tracking-wider">
-          <Trophy className="w-4 h-4 text-amber-600" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/60 text-amber-300 border border-amber-800/60 text-xs font-black uppercase tracking-wider">
+          <Trophy className="w-4 h-4 text-amber-400" />
           <span>Galeria de Campeões Oficiais</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-neutral-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
           Ganhadores Bolinha da Sorte
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+        <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
           Transparência total em cada extração. Todos os sorteios são auditados e baseados nos resultados oficiais da Loteria Federal.
         </p>
       </section>
 
       {/* Trust & LGPD Notice Badge */}
-      <div className="p-4 bg-white rounded-2xl border border-neutral-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2.5 text-neutral-700">
-          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+      <div className="p-4 bg-[#0D1117] rounded-2xl border border-neutral-800 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2.5 text-neutral-300">
+          <ShieldCheck className="w-5 h-5 text-[#10B981] shrink-0" />
           <span>
-            <strong>Proteção de Dados (LGPD):</strong> Os números de telefone são mascarados no back-end para preservar a privacidade e segurança dos nossos ganhadores.
+            <strong className="text-white">Proteção de Dados (LGPD):</strong> Os números de telefone são mascarados no back-end para preservar a privacidade e segurança dos nossos ganhadores.
           </span>
         </div>
-        <span className="font-mono text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0">
+        <span className="font-mono text-[#10B981] font-bold bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-800/60 shrink-0">
           Mascara: (XX) *****-****
         </span>
       </div>
@@ -82,17 +82,17 @@ export default function GanhadoresPage() {
       {/* Winners Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="h-96 bg-neutral-200 rounded-3xl animate-pulse"></div>
-          <div className="h-96 bg-neutral-200 rounded-3xl animate-pulse"></div>
-          <div className="h-96 bg-neutral-200 rounded-3xl animate-pulse"></div>
+          <div className="h-96 bg-neutral-900 rounded-3xl animate-pulse border border-neutral-800"></div>
+          <div className="h-96 bg-neutral-900 rounded-3xl animate-pulse border border-neutral-800"></div>
+          <div className="h-96 bg-neutral-900 rounded-3xl animate-pulse border border-neutral-800"></div>
         </div>
       ) : winners.length === 0 ? (
-        <div className="p-16 text-center bg-white rounded-3xl border border-neutral-100 shadow-sm space-y-2">
-          <Trophy className="w-12 h-12 text-neutral-300 mx-auto" />
-          <h3 className="text-base font-bold text-neutral-700">
+        <div className="p-16 text-center bg-[#0D1117] rounded-3xl border border-neutral-800 shadow-lg space-y-2">
+          <Trophy className="w-12 h-12 text-neutral-600 mx-auto" />
+          <h3 className="text-base font-bold text-white">
             Nenhum ganhador registrado ainda
           </h3>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-neutral-400">
             Participe das campanhas ativas para ser o próximo contemplado!
           </p>
         </div>
@@ -101,10 +101,10 @@ export default function GanhadoresPage() {
           {winners.map((winner) => (
             <article
               key={winner.id}
-              className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-neutral-100 flex flex-col justify-between group"
+              className="bg-[#0D1117] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-neutral-800 flex flex-col justify-between group"
             >
               {/* Image / Avatar Header with Fallback to avoid broken images */}
-              <div className="relative h-60 bg-neutral-950 overflow-hidden flex items-center justify-center">
+              <div className="relative h-60 bg-black overflow-hidden flex items-center justify-center">
                 {winner.winnerPhotoUrl ? (
                   <img
                     src={winner.winnerPhotoUrl}
@@ -141,34 +141,34 @@ export default function GanhadoresPage() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between bg-[#0D1117]">
                 <div className="space-y-3">
                   {/* Winner Name & Masked Phone */}
                   <div>
-                    <h3 className="text-xl font-black text-neutral-900 group-hover:text-emerald-700 transition-colors">
+                    <h3 className="text-xl font-black text-white group-hover:text-[#10B981] transition-colors">
                       {winner.winnerName}
                     </h3>
-                    <p className="text-xs text-neutral-500 flex items-center gap-1.5 font-mono font-semibold mt-1">
-                      <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                    <p className="text-xs text-neutral-400 flex items-center gap-1.5 font-mono font-semibold mt-1">
+                      <Phone className="w-3.5 h-3.5 text-[#10B981]" />
                       <span>{winner.maskedPhone}</span>
                     </p>
                   </div>
 
                   {/* Prize Details Box */}
-                  <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-100 space-y-1">
-                    <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider block">
+                  <div className="p-3.5 rounded-2xl bg-neutral-900/90 border border-neutral-800 space-y-1">
+                    <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">
                       Prêmio Conquistado
                     </span>
-                    <p className="text-sm font-extrabold text-neutral-900 leading-tight">
+                    <p className="text-sm font-extrabold text-white leading-tight">
                       {winner.campaignTitle}
                     </p>
                   </div>
                 </div>
 
                 {/* Date & Audit Info */}
-                <div className="pt-4 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
+                <div className="pt-4 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400">
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-emerald-600" />
+                    <Calendar className="w-4 h-4 text-[#10B981]" />
                     <span>
                       {new Date(winner.awardedAt).toLocaleDateString("pt-BR", {
                         day: "2-digit",
@@ -177,7 +177,7 @@ export default function GanhadoresPage() {
                       })}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-emerald-700 font-bold text-[11px]">
+                  <div className="flex items-center gap-1 text-[#10B981] font-bold text-[11px]">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Loteria Federal</span>
                   </div>
@@ -192,9 +192,9 @@ export default function GanhadoresPage() {
       <div className="pt-6 flex justify-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200 text-neutral-800 text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar para as Campanhas Ativas</span>
         </Link>
       </div>

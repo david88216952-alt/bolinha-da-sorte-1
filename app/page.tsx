@@ -247,7 +247,7 @@ export default function EditorialLandingPage() {
       {/* ========================================================================= */}
       {/* 2. OS 3 NÚMEROS QUE DEFINEM O BOLINHA DA SORTE                             */}
       {/* ========================================================================= */}
-      <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19] border-b border-slate-200/80 dark:border-neutral-900 transition-colors duration-200">
+      <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#000000] border-b border-neutral-900 transition-colors duration-200">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-neutral-800">
             <div className="pt-6 md:pt-0 md:pr-8 space-y-2">
@@ -294,7 +294,7 @@ export default function EditorialLandingPage() {
       {/* ========================================================================= */}
       <section
         id="como-funciona"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#F5F5F7] dark:bg-[#000000] text-[#1D1D1F] dark:text-white border-b border-slate-200/80 dark:border-neutral-900 transition-colors duration-200"
+        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#000000] text-white border-b border-neutral-900 transition-colors duration-200"
       >
         <div className="max-w-5xl mx-auto space-y-16">
           <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -426,7 +426,7 @@ export default function EditorialLandingPage() {
       {/* ========================================================================= */}
       <section
         id="campanhas"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19] text-[#1D1D1F] dark:text-white border-b border-slate-200/80 dark:border-neutral-900 transition-colors duration-200"
+        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#000000] text-white border-b border-neutral-900 transition-colors duration-200"
       >
         <div className="max-w-5xl mx-auto space-y-12">
           {/* Header com Filtros em Pílula */}
@@ -660,7 +660,7 @@ export default function EditorialLandingPage() {
       {/* ========================================================================= */}
       <section
         id="duvidas"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19] text-[#1D1D1F] dark:text-white transition-colors duration-200"
+        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#000000] text-white transition-colors duration-200"
       >
         <div className="max-w-3xl mx-auto space-y-12">
           <div className="text-center space-y-3">

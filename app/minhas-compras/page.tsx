@@ -121,12 +121,12 @@ export default function MinhasComprasPage() {
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 text-neutral-800 hover:text-neutral-950 text-xs sm:text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-xs sm:text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar ao Início</span>
         </Link>
-        <span className="text-xs text-neutral-500 font-medium">
+        <span className="text-xs text-neutral-400 font-medium">
           Área do Comprador
         </span>
       </div>
@@ -150,13 +150,13 @@ export default function MinhasComprasPage() {
       </section>
 
       {/* Page Header & Search Bar */}
-      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-sm border border-neutral-100">
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0D1117] p-6 rounded-3xl shadow-xl border border-neutral-800">
         <div>
-          <h1 className="text-2xl font-black text-neutral-900 tracking-tight flex items-center gap-2">
-            <ShoppingBag className="w-6 h-6 text-[#16A34A]" />
+          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
+            <ShoppingBag className="w-6 h-6 text-[#10B981]" />
             Minhas Compras e Bilhetes
           </h1>
-          <p className="text-xs text-neutral-500 mt-0.5">
+          <p className="text-xs text-neutral-400 mt-0.5">
             {user
               ? `Conectado como ${user.fullName} (${user.email})`
               : "Consulte seus bilhetes pelo seu CPF ou telefone"}
@@ -172,12 +172,12 @@ export default function MinhasComprasPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por Telefone ou CPF..."
-              className="w-full pl-10 pr-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full pl-10 pr-3 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
             />
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 bg-[#0E7A3E] hover:bg-[#16A34A] text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer"
+            className="px-5 py-2.5 bg-[#10B981] hover:bg-[#0E7A3E] text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer"
           >
             Buscar
           </button>
@@ -186,16 +186,16 @@ export default function MinhasComprasPage() {
 
       {/* Login Prompt for Guests */}
       {!user && (
-        <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="p-4 bg-emerald-950/40 border border-emerald-800/60 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
-            <UserIcon className="w-5 h-5 text-emerald-700 shrink-0" />
-            <span className="text-emerald-950 font-medium">
+            <UserIcon className="w-5 h-5 text-[#10B981] shrink-0" />
+            <span className="text-emerald-200 font-medium">
               Faça login para ver automaticamente todos os seus pedidos e bilhetes cadastrados.
             </span>
           </div>
           <button
             onClick={() => setAuthModalOpen(true)}
-            className="px-4 py-2 bg-[#16A34A] hover:bg-[#0E7A3E] text-white font-bold rounded-xl shrink-0 shadow-sm transition-all"
+            className="px-4 py-2 bg-[#10B981] hover:bg-[#0E7A3E] text-white font-bold rounded-xl shrink-0 shadow-sm transition-all cursor-pointer"
           >
             Entrar na Minha Conta
           </button>
@@ -206,23 +206,23 @@ export default function MinhasComprasPage() {
       <section className="space-y-6">
         {loading ? (
           <div className="space-y-4">
-            <div className="w-full h-44 bg-neutral-200 rounded-3xl animate-pulse"></div>
-            <div className="w-full h-44 bg-neutral-200 rounded-3xl animate-pulse"></div>
+            <div className="w-full h-44 bg-neutral-900 rounded-3xl animate-pulse border border-neutral-800"></div>
+            <div className="w-full h-44 bg-neutral-900 rounded-3xl animate-pulse border border-neutral-800"></div>
           </div>
         ) : orders.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-3xl border border-neutral-100 shadow-sm space-y-4">
-            <ShoppingBag className="w-12 h-12 text-neutral-300 mx-auto" />
+          <div className="p-12 text-center bg-[#0D1117] rounded-3xl border border-neutral-800 shadow-xl space-y-4">
+            <ShoppingBag className="w-12 h-12 text-neutral-600 mx-auto" />
             <div>
-              <h3 className="text-base font-bold text-neutral-800">
+              <h3 className="text-base font-bold text-white">
                 Nenhum pedido encontrado
               </h3>
-              <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
+              <p className="text-xs text-neutral-400 mt-1 max-w-sm mx-auto">
                 Você ainda não realizou compras com este cadastro ou a busca por CPF/telefone não retornou resultados.
               </p>
             </div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#16A34A] hover:bg-[#0E7A3E] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#10B981] hover:bg-[#0E7A3E] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all"
             >
               <span>Ver Campanhas Disponíveis</span>
             </Link>
@@ -236,21 +236,21 @@ export default function MinhasComprasPage() {
             return (
               <article
                 key={order.id}
-                className="bg-white rounded-3xl border border-neutral-100 shadow-sm p-6 space-y-5 transition-all hover:shadow-md"
+                className="bg-[#0D1117] rounded-3xl border border-neutral-800 shadow-xl p-6 space-y-5 transition-all hover:border-neutral-700"
               >
                 {/* Order Top Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-800">
                   <div className="flex items-center gap-3">
                     <img
                       src={order.campaign?.coverImageUrl || "/placeholder-raffle.jpg"}
                       alt={order.campaign?.title}
-                      className="w-14 h-14 rounded-2xl object-cover bg-neutral-900 border border-neutral-100"
+                      className="w-14 h-14 rounded-2xl object-cover bg-neutral-900 border border-neutral-800"
                     />
                     <div>
-                      <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 leading-tight">
+                      <h3 className="text-sm sm:text-base font-extrabold text-white leading-tight">
                         {order.campaign?.title}
                       </h3>
-                      <p className="text-xs text-neutral-500 mt-0.5">
+                      <p className="text-xs text-neutral-400 mt-0.5">
                         Pedido em{" "}
                         {new Date(order.createdAt).toLocaleDateString("pt-BR", {
                           day: "2-digit",
@@ -266,19 +266,19 @@ export default function MinhasComprasPage() {
                   {/* Status Badge */}
                   <div>
                     {isPaid && (
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black uppercase">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950/70 text-emerald-400 border border-emerald-800/80 text-xs font-black uppercase">
+                        <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                         Pago via Pix
                       </span>
                     )}
                     {isPending && (
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 text-xs font-black uppercase">
-                        <Clock className="w-4 h-4 text-amber-600" />
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-800/80 text-xs font-black uppercase">
+                        <Clock className="w-4 h-4 text-amber-400" />
                         Aguardando Pix
                       </span>
                     )}
                     {isExpired && (
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-600 text-xs font-black uppercase">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800 text-xs font-black uppercase">
                         Expirado
                       </span>
                     )}
@@ -286,39 +286,39 @@ export default function MinhasComprasPage() {
                 </div>
 
                 {/* Order Details Metrics */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50 p-4 rounded-2xl border border-neutral-100 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-900/80 p-4 rounded-2xl border border-neutral-800 text-xs">
                   <div>
-                    <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">
                       Quantidade
                     </span>
-                    <span className="text-sm font-black text-neutral-900">
+                    <span className="text-sm font-black text-white">
                       {order.quantity} cotas
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">
                       Valor Total
                     </span>
-                    <span className="text-sm font-black text-emerald-700">
+                    <span className="text-sm font-black text-[#10B981]">
                       R$ {Number(order.totalAmount).toFixed(2).replace(".", ",")}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">
                       Método
                     </span>
-                    <span className="text-xs font-bold text-neutral-800">
+                    <span className="text-xs font-bold text-neutral-200">
                       Pix Instantâneo
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block">
                       Sorteio
                     </span>
-                    <span className="text-xs font-bold text-neutral-800">
+                    <span className="text-xs font-bold text-neutral-200">
                       {order.campaign?.drawDate
                         ? new Date(order.campaign.drawDate).toLocaleDateString("pt-BR")
                         : "Loteria Federal"}
@@ -328,10 +328,10 @@ export default function MinhasComprasPage() {
 
                 {/* If Pending, Show Pay with Pix Button */}
                 {isPending && (
-                  <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="p-4 bg-amber-950/40 border border-amber-800/60 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <QrCode className="w-5 h-5 text-amber-700 shrink-0" />
-                      <p className="text-xs text-amber-950 font-medium">
+                      <QrCode className="w-5 h-5 text-amber-400 shrink-0" />
+                      <p className="text-xs text-amber-200 font-medium">
                         Seu pagamento ainda não foi concluído. Seus números estão reservados temporariamente.
                       </p>
                     </div>
@@ -340,7 +340,7 @@ export default function MinhasComprasPage() {
                         setSelectedOrder(order);
                         setPixModalOpen(true);
                       }}
-                      className="px-5 py-2.5 bg-[#16A34A] hover:bg-[#0E7A3E] text-white font-extrabold text-xs rounded-xl shadow-sm transition-all shrink-0 cursor-pointer"
+                      className="px-5 py-2.5 bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-xs rounded-xl shadow-sm transition-all shrink-0 cursor-pointer"
                     >
                       Pagar Agora via Pix
                     </button>
@@ -351,8 +351,8 @@ export default function MinhasComprasPage() {
                 {isPaid && (
                   <div className="space-y-3 pt-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-neutral-800 uppercase tracking-wider flex items-center gap-1.5">
-                        <TicketIcon className="w-4 h-4 text-emerald-600" />
+                      <span className="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
+                        <TicketIcon className="w-4 h-4 text-[#10B981]" />
                         Seus Bilhetes Homologados ({order.tickets?.length || 0}):
                       </span>
                     </div>
@@ -365,7 +365,7 @@ export default function MinhasComprasPage() {
                             className={`px-3 py-1.5 rounded-xl font-mono text-xs font-extrabold flex items-center gap-1.5 border shadow-sm ${
                               t.isInstantPrize
                                 ? "bg-amber-400 text-neutral-950 border-amber-500 ring-2 ring-amber-400/50"
-                                : "bg-neutral-100 text-neutral-900 border-neutral-200"
+                                : "bg-neutral-900 text-neutral-200 border-neutral-800"
                             }`}
                           >
                             <span>#{t.ticketNumber}</span>
@@ -377,7 +377,7 @@ export default function MinhasComprasPage() {
                           </div>
                         ))
                       ) : (
-                        <p className="text-xs text-neutral-500">
+                        <p className="text-xs text-neutral-400">
                           Bilhetes em processamento...
                         </p>
                       )}
@@ -394,9 +394,9 @@ export default function MinhasComprasPage() {
       <div className="pt-2 flex justify-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200 text-neutral-800 text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar para a Página Inicial</span>
         </Link>
       </div>

@@ -60,32 +60,32 @@ export default function AjudaPage() {
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 text-neutral-800 hover:text-neutral-950 text-xs sm:text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-xs sm:text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar ao Início</span>
         </Link>
-        <span className="text-xs text-neutral-500 font-medium">
+        <span className="text-xs text-neutral-400 font-medium">
           Central de Suporte
         </span>
       </div>
 
       {/* Header Banner */}
       <section className="text-center max-w-xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-black uppercase tracking-wider">
-          <HelpCircle className="w-4 h-4 text-emerald-700" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 text-xs font-black uppercase tracking-wider">
+          <HelpCircle className="w-4 h-4 text-[#10B981]" />
           <span>Central de Ajuda e Suporte</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-neutral-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
           Perguntas Frequentes (FAQ)
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+        <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
           Tire suas dúvidas sobre acesso a compras, confirmação do Pix, cotas premiadas e entrega de prêmios.
         </p>
       </section>
 
       {/* Accordion Component with Mandatory Topics */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-100 space-y-4">
+      <section className="bg-[#0D1117] rounded-3xl p-6 sm:p-8 shadow-xl border border-neutral-800 space-y-4">
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           const Icon = faq.icon;
@@ -95,8 +95,8 @@ export default function AjudaPage() {
               key={idx}
               className={`rounded-2xl border transition-all overflow-hidden ${
                 isOpen
-                  ? "bg-neutral-50 border-emerald-300 shadow-sm"
-                  : "bg-white border-neutral-200/80 hover:border-neutral-300"
+                  ? "bg-neutral-900 border-emerald-500/60 shadow-md"
+                  : "bg-neutral-950/80 border-neutral-800/80 hover:border-neutral-700"
               }`}
             >
               <button
@@ -108,25 +108,25 @@ export default function AjudaPage() {
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
-                        ? "bg-[#16A34A] text-white"
-                        : "bg-neutral-100 text-neutral-600"
+                        ? "bg-[#10B981] text-white"
+                        : "bg-neutral-900 text-neutral-400"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-sm sm:text-base font-extrabold text-neutral-900">
+                  <span className="text-sm sm:text-base font-extrabold text-white">
                     {faq.title}
                   </span>
                 </div>
                 <ChevronDown
                   className={`w-5 h-5 text-neutral-400 transition-transform duration-200 shrink-0 ${
-                    isOpen ? "rotate-180 text-emerald-600" : ""
+                    isOpen ? "rotate-180 text-[#10B981]" : ""
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-neutral-600 leading-relaxed border-t border-neutral-200/60 mt-1">
+                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 mt-1">
                   <p>{faq.content}</p>
                 </div>
               )}
@@ -164,9 +164,9 @@ export default function AjudaPage() {
       <div className="pt-2 flex justify-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200 text-neutral-800 text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar para a Página Inicial</span>
         </Link>
       </div>
