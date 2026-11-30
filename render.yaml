@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bolinha-da-sorte
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npx prisma db push && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
