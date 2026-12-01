@@ -4,6 +4,21 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
+  const onlyIfEmpty = process.argv.includes("--if-empty");
+
+  if (onlyIfEmpty) {
+    const [userCount, campaignCount] = await Promise.all([
+      prisma.user.count(),
+      prisma.campaign.count(),
+    ]);
+    if (userCount > 0 && campaignCount > 0) {
+      console.log(
+        `Banco já populado (${userCount} usuários, ${campaignCount} campanhas). Seed ignorado.`
+      );
+      return;
+    }
+  }
+
   console.log("Iniciando seed do banco de dados...");
 
   // Limpar tabelas existentes
