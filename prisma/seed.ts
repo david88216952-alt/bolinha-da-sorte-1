@@ -123,6 +123,7 @@ async function main() {
   // 2. Campanhas Ativas (Destaque Principal #1 = Hilux CS + Quadriciclo Honda FourTrax com imagem original)
   const hiluxAgro = await prisma.campaign.create({
     data: {
+      id: "hilux-cs-quadriciclo-honda",
       title: "HILUX CS + QUADRICICLO HONDA FOURTRAX OU 250 MIL",
       subtitle: "Participe Agora!",
       description:
@@ -186,6 +187,7 @@ async function main() {
   // Campanha Ativa #2: Moto Ducati Panigale V4S 2026
   const ducati = await prisma.campaign.create({
     data: {
+      id: "moto-ducati-panigale-v4s",
       title: "MOTO DUCATI PANIGALE V4S 2026",
       subtitle: "Participe Agora!",
       description:
@@ -205,6 +207,7 @@ async function main() {
   // Campanha Ativa #3: Pix Premiado 50k
   const pixCamp = await prisma.campaign.create({
     data: {
+      id: "pix-premiado-50k",
       title: "Pix Premiado R$ 50.000,00 na Hora",
       subtitle: "Adquira já!",
       description:
@@ -224,6 +227,7 @@ async function main() {
   // 3. Campanhas Concluídas (com imagens originais locais)
   const porsche = await prisma.campaign.create({
     data: {
+      id: "porsche-911-s",
       title: "Porsche 911 S",
       subtitle: "Concluído",
       description:
@@ -245,6 +249,7 @@ async function main() {
 
   const fordF4000 = await prisma.campaign.create({
     data: {
+      id: "caminhao-ford-f4000",
       title: "CAMINHÃO FORD F4000 CUSTOMIZADO",
       subtitle: "Concluído",
       description:
@@ -264,6 +269,7 @@ async function main() {
 
   await prisma.campaign.create({
     data: {
+      id: "toyota-hilux-gr-sport",
       title: "Toyota Hilux GR-Sport 4x4 2026 Turbo Diesel 0km",
       subtitle: "Concluído",
       description:
@@ -282,6 +288,7 @@ async function main() {
 
   await prisma.campaign.create({
     data: {
+      id: "bmw-r-1250-gs-adventure",
       title: "BMW R 1250 GS Adventure Triple Black 0km + R$ 20.000 no PIX",
       subtitle: "Concluído",
       description:
@@ -300,6 +307,7 @@ async function main() {
 
   const corvette = await prisma.campaign.create({
     data: {
+      id: "chevrolet-corvette-stingray",
       title: "Chevrolet Corvette Stingray Coupe V8",
       subtitle: "Concluído",
       description:
@@ -318,6 +326,7 @@ async function main() {
 
   const iphones = await prisma.campaign.create({
     data: {
+      id: "lote-5x-iphone-16-pro-max",
       title: "Lote de 5x iPhone 16 Pro Max 512GB",
       subtitle: "Concluído",
       description:
