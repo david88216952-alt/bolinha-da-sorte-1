@@ -21,20 +21,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className="dark h-full antialiased" suppressHydrationWarning>
+    <html lang="pt-BR" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                localStorage.setItem('theme', 'dark');
-                document.documentElement.classList.add('dark');
+                const saved = localStorage.getItem('theme');
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
               } catch (_) {}
             `,
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#000000] text-white transition-colors duration-200 overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-[#F5F5F7] dark:bg-[#000000] text-[#1D1D1F] dark:text-white transition-colors duration-200 overflow-x-hidden">
         <ThemeProvider>
           <ConfirmDialogProvider>
             <ClientLayoutShell>{children}</ClientLayoutShell>

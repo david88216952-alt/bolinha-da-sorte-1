@@ -21,7 +21,6 @@ export default function AjudaPage() {
     {
       title: "Acessando suas compras",
       icon: ShoppingBag,
-      // Texto estritamente obrigatório da especificação:
       content:
         "Existem duas formas de você conseguir acessar suas compras, a primeira é logando no site, abrindo o menu do site e clicando em 'Entrar' e a segunda forma é visitando o sorteio e clicando em 'Compras' logo abaixo do nome 'Cotas'.",
       isMandatory: true,
@@ -29,7 +28,6 @@ export default function AjudaPage() {
     {
       title: "Como envio o comprovante?",
       icon: Receipt,
-      // Texto estritamente obrigatório da especificação:
       content:
         "Caso você tenha feito o pagamento via Pix QR Code ou copiando o código, não é necessário enviar o comprovante, aguardando até 5 minutos após o pagamento, o sistema irá dar baixa automaticamente, para mais dúvidas entre em contato conosco pelo whatsapp.",
       isMandatory: true,
@@ -60,32 +58,32 @@ export default function AjudaPage() {
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-xs sm:text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-neutral-900 hover:bg-slate-50 dark:hover:bg-neutral-800 border border-slate-200 dark:border-neutral-800 text-slate-800 dark:text-neutral-200 hover:text-slate-950 dark:hover:text-white text-xs sm:text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#0E7A3E] dark:text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar ao Início</span>
         </Link>
-        <span className="text-xs text-neutral-400 font-medium">
+        <span className="text-xs text-slate-500 dark:text-neutral-400 font-medium">
           Central de Suporte
         </span>
       </div>
 
       {/* Header Banner */}
       <section className="text-center max-w-xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 text-xs font-black uppercase tracking-wider">
-          <HelpCircle className="w-4 h-4 text-[#10B981]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 text-xs font-black uppercase tracking-wider">
+          <HelpCircle className="w-4 h-4 text-[#0E7A3E] dark:text-[#10B981]" />
           <span>Central de Ajuda e Suporte</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
           Perguntas Frequentes (FAQ)
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
           Tire suas dúvidas sobre acesso a compras, confirmação do Pix, cotas premiadas e entrega de prêmios.
         </p>
       </section>
 
-      {/* Accordion Component with Mandatory Topics */}
-      <section className="bg-[#0D1117] rounded-3xl p-6 sm:p-8 shadow-xl border border-neutral-800 space-y-4">
+      {/* Accordion Component */}
+      <section className="bg-white dark:bg-[#0D1117] rounded-3xl p-6 sm:p-8 shadow-sm dark:shadow-xl border border-slate-200/90 dark:border-neutral-800 space-y-4">
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           const Icon = faq.icon;
@@ -95,8 +93,8 @@ export default function AjudaPage() {
               key={idx}
               className={`rounded-2xl border transition-all overflow-hidden ${
                 isOpen
-                  ? "bg-neutral-900 border-emerald-500/60 shadow-md"
-                  : "bg-neutral-950/80 border-neutral-800/80 hover:border-neutral-700"
+                  ? "bg-emerald-50/40 dark:bg-neutral-900 border-emerald-300 dark:border-emerald-500/60 shadow-sm"
+                  : "bg-slate-50/70 dark:bg-neutral-950/80 border-slate-200/80 dark:border-neutral-800/80 hover:border-slate-300 dark:hover:border-neutral-700"
               }`}
             >
               <button
@@ -108,25 +106,25 @@ export default function AjudaPage() {
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
-                        ? "bg-[#10B981] text-white"
-                        : "bg-neutral-900 text-neutral-400"
+                        ? "bg-[#0E7A3E] dark:bg-[#10B981] text-white"
+                        : "bg-white dark:bg-neutral-900 text-slate-600 dark:text-neutral-400 border border-slate-200 dark:border-neutral-800"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-sm sm:text-base font-extrabold text-white">
+                  <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                     {faq.title}
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-5 h-5 text-neutral-400 transition-transform duration-200 shrink-0 ${
-                    isOpen ? "rotate-180 text-[#10B981]" : ""
+                  className={`w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${
+                    isOpen ? "rotate-180 text-[#0E7A3E] dark:text-[#10B981]" : ""
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 mt-1">
+                <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 leading-relaxed border-t border-slate-200/70 dark:border-neutral-800/80 mt-1">
                   <p>{faq.content}</p>
                 </div>
               )}
@@ -164,9 +162,9 @@ export default function AjudaPage() {
       <div className="pt-2 flex justify-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 hover:text-white text-sm font-bold shadow-sm transition-all group"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-neutral-900 hover:bg-slate-50 dark:hover:bg-neutral-800 border border-slate-200 dark:border-neutral-800 text-slate-800 dark:text-neutral-200 hover:text-slate-950 dark:hover:text-white text-sm font-bold shadow-sm transition-all group"
         >
-          <ArrowLeft className="w-4 h-4 text-[#10B981] group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft className="w-4 h-4 text-[#0E7A3E] dark:text-[#10B981] group-hover:-translate-x-1 transition-transform" />
           <span>Voltar para a Página Inicial</span>
         </Link>
       </div>

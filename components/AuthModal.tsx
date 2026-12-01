@@ -100,7 +100,7 @@ export default function AuthModal({
       ></div>
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-md bg-[#0D1117] rounded-3xl shadow-2xl overflow-hidden border border-neutral-800 z-10 transition-all text-white">
+      <div className="relative w-full max-w-md bg-white dark:bg-[#0D1117] rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-neutral-800 z-10 transition-all text-slate-900 dark:text-white">
         {/* Header Bar */}
         <div className="bg-black p-6 text-white flex items-center justify-between border-b border-neutral-800/80">
           <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export default function AuthModal({
         </div>
 
         {/* Tab Selector */}
-        <div className="flex border-b border-neutral-800 bg-black/60 p-1.5 gap-1.5">
+        <div className="flex border-b border-slate-200 dark:border-neutral-800 bg-slate-100 dark:bg-black/60 p-1.5 gap-1.5">
           <button
             type="button"
             onClick={() => {
@@ -132,8 +132,8 @@ export default function AuthModal({
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
               mode === "login"
-                ? "bg-neutral-800 text-white shadow-sm"
-                : "text-neutral-400 hover:text-white"
+                ? "bg-white dark:bg-neutral-800 text-emerald-800 dark:text-white shadow-sm"
+                : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             Já tenho conta
@@ -146,8 +146,8 @@ export default function AuthModal({
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
               mode === "register"
-                ? "bg-neutral-800 text-white shadow-sm"
-                : "text-neutral-400 hover:text-white"
+                ? "bg-white dark:bg-neutral-800 text-emerald-800 dark:text-white shadow-sm"
+                : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             Cadastrar novo
@@ -157,7 +157,7 @@ export default function AuthModal({
         {/* Content Body */}
         <div className="p-6">
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-red-950/40 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -166,35 +166,35 @@ export default function AuthModal({
           {mode === "login" ? (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                   E-mail, CPF ou Telefone
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="ex: seu@email.com ou 123.456.789-00"
-                    className="w-full pl-10 pr-4 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                   Senha de Acesso
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                   />
                 </div>
               </div>
@@ -202,104 +202,104 @@ export default function AuthModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-[#10B981] hover:bg-[#0E7A3E] text-white font-bold text-sm rounded-xl transition-all shadow-[0_4px_15px_rgba(16,185,129,0.3)] active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="w-full py-3 bg-[#0E7A3E] hover:bg-[#16A34A] dark:bg-[#10B981] dark:hover:bg-[#0E7A3E] text-white font-bold text-sm rounded-xl transition-all shadow-[0_4px_15px_rgba(16,185,129,0.3)] active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {loading ? "Entrando..." : "Acessar Minha Conta"}
               </button>
 
               <div className="text-center pt-2">
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-slate-500 dark:text-neutral-400">
                   Acesso rápido de teste:{" "}
-                  <span className="font-semibold text-emerald-400">lucas@cliente.com.br</span> /{" "}
-                  <span className="font-semibold text-emerald-400">cliente123</span>
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">lucas@cliente.com.br</span> /{" "}
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">cliente123</span>
                 </p>
               </div>
             </form>
           ) : (
             <form onSubmit={handleRegister} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                   Nome Completo
                 </label>
                 <div className="relative">
-                  <UserIcon className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <UserIcon className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Nome e Sobrenome"
-                    className="w-full pl-10 pr-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                    className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                     CPF
                   </label>
                   <div className="relative">
-                    <CreditCard className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <CreditCard className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
                       value={cpf}
                       onChange={(e) => setCpf(e.target.value)}
                       placeholder="000.000.000-00"
-                      className="w-full pl-10 pr-3 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                      className="w-full pl-10 pr-3 py-2 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                     WhatsApp (DDD + Celular)
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="(11) 98765-4321"
-                      className="w-full pl-10 pr-3 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                      className="w-full pl-10 pr-3 py-2 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                   E-mail
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="seu@email.com"
-                    className="w-full pl-10 pr-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                    className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                   Criar Senha
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-slate-400 dark:text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Mínimo 6 caracteres"
-                    className="w-full pl-10 pr-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-white placeholder:text-neutral-500"
+                    className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500"
                   />
                 </div>
               </div>
@@ -307,7 +307,7 @@ export default function AuthModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-[#10B981] hover:bg-[#0E7A3E] text-white font-bold text-sm rounded-xl transition-all shadow-[0_4px_15px_rgba(16,185,129,0.3)] active:scale-95 disabled:opacity-50 cursor-pointer mt-2"
+                className="w-full py-3 bg-[#0E7A3E] hover:bg-[#16A34A] dark:bg-[#10B981] dark:hover:bg-[#0E7A3E] text-white font-bold text-sm rounded-xl transition-all shadow-[0_4px_15px_rgba(16,185,129,0.3)] active:scale-95 disabled:opacity-50 cursor-pointer mt-2"
               >
                 {loading ? "Cadastrando..." : "Cadastrar e Continuar"}
               </button>
