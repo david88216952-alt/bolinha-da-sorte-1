@@ -2,27 +2,17 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Sparkles,
   ShieldCheck,
   Zap,
-  Lock,
+  Search,
   Calendar,
+  Flame,
   ArrowRight,
   Trophy,
   CheckCircle,
-  Award,
-  ChevronDown,
-  ChevronRight,
-  Ticket,
-  Truck,
-  Phone,
-  Eye,
-  Check,
 } from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
-import { OFFICIAL_PIX_KEY_DISPLAY } from "@/lib/pix-emv";
 
 interface CampaignItem {
   id: string;
@@ -34,519 +24,542 @@ interface CampaignItem {
   totalTickets: number;
   soldTickets: number;
   percentSold: number;
+  remainingTickets: number;
   drawDate: string;
   status: "ACTIVE" | "COMPLETED";
   coverImageUrl: string;
+  galleryImages: string[];
+  winner?: {
+    winningTicketNumber: string;
+    winnerName: string;
+    awardedAt: string;
+  } | null;
 }
 
-interface WinnerItem {
-  id: string;
-  campaignTitle: string;
-  winnerName: string;
-  maskedPhone: string;
-  winningTicketNumber: string;
-  winnerPhotoUrl: string | null;
-  awardedAt: string;
-}
-
-export default function EditorialLandingPage() {
+export default function HomePage() {
   const [heroCampaign, setHeroCampaign] = useState<CampaignItem | null>(null);
   const [campaigns, setCampaigns] = useState<CampaignItem[]>([]);
-  const [winners, setWinners] = useState<WinnerItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterTab, setFilterTab] = useState<"all" | "active" | "completed">("all");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    async function loadData() {
+    async function loadInitialData() {
       try {
-        const [cRes, wRes] = await Promise.all([
-          fetch("/api/campaigns"),
-          fetch("/api/winners").catch(() => null),
+        const [cRes, uRes] = await Promise.all([
+          fetch("/api/campaigns", { cache: "no-store" }),
+          fetch("/api/auth/me", { cache: "no-store" }).catch(() => null),
         ]);
+        const data = await cRes.json();
+        setHeroCampaign(data.heroCampaign);
+        setCampaigns(data.campaigns || []);
 
-        const cData = await cRes.json();
-        setHeroCampaign(cData.heroCampaign || null);
-        setCampaigns(cData.campaigns || []);
-
-        if (wRes && wRes.ok) {
-          const wData = await wRes.json();
-          setWinners(wData.winners || []);
+        if (uRes && uRes.ok) {
+          const uData = await uRes.json();
+          if (uData?.user?.role === "ADMIN") {
+            setIsAdmin(true);
+          }
         }
       } catch (err) {
-        console.error("Erro ao carregar dados institucionais:", err);
+        console.error("Error loading campaigns:", err);
       } finally {
         setLoading(false);
       }
     }
-    loadData();
+    loadInitialData();
   }, []);
 
+  // Filtragem de campanhas
   const filteredCampaigns = campaigns.filter((c) => {
+    if (heroCampaign && c.id === heroCampaign.id && filterTab !== "completed") {
+      return false;
+    }
+
     if (filterTab === "active" && c.status !== "ACTIVE") return false;
     if (filterTab === "completed" && c.status !== "COMPLETED") return false;
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      const matchTitle = c.title.toLowerCase().includes(q);
+      const matchDesc = c.description.toLowerCase().includes(q);
+      const matchWinner = c.winner?.winnerName.toLowerCase().includes(q);
+      return matchTitle || matchDesc || matchWinner;
+    }
+
     return true;
   });
 
-  const faqs = [
-    {
-      title: "Acessando suas compras",
-      content:
-        "Existem duas formas de você conseguir acessar suas compras, a primeira é logando no site, abrindo o menu do site e clicando em 'Entrar' e a segunda forma é visitando o sorteio e clicando em 'Compras' logo abaixo do nome 'Cotas'.",
-    },
-    {
-      title: "Como envio o comprovante?",
-      content:
-        "Caso você tenha feito o pagamento via Pix QR Code ou copiando o código, não é necessário enviar o comprovante, aguardando até 5 minutos após o pagamento, o sistema irá dar baixa automaticamente, para mais dúvidas entre em contato conosco pelo whatsapp.",
-    },
-    {
-      title: "Como funciona a numeração dos bilhetes de 0000 a 9999?",
-      content:
-        "Cada ação da Bolinha da Sorte possui exatamente 10.000 cotas disponíveis, numeradas de 0000 até 9999. O resultado oficial é determinado diretamente pela extração oficial da Loteria Federal (CEF), utilizando os 4 dígitos finais do 1º prêmio sorteado pela Caixa Econômica Federal na data programada.",
-    },
-    {
-      title: "Quem paga o frete e a documentação do veículo?",
-      content:
-        "O ganhador não paga absolutamente nada! O veículo é transportado em caminhão cegonha com seguro total até a porta da sua residência em qualquer município do Brasil, com frete, emplacamento, IPVA e transferência de titularidade 100% pagos pelo Bolinha da Sorte.",
-    },
-  ];
-
   return (
-    <div className="w-full flex flex-col transition-colors duration-200">
-      {/* ========================================================================= */}
-      {/* 1. HERO INSTITUCIONAL CINEMATOGRÁFICO (ESTILO APPLE BRASIL)              */}
-      {/* ========================================================================= */}
-      <section className="relative w-full bg-[#F5F5F7] dark:bg-[#000000] text-[#1D1D1F] dark:text-white pt-12 sm:pt-20 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-neutral-900 overflow-hidden transition-colors duration-200">
-        {/* Iluminação Radial Sutil em Verde Esmeralda */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[400px] bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.12),transparent_70%)] pointer-events-none"></div>
+    <div className="flex flex-col w-full pb-20 bg-[#000000] text-white min-h-screen">
+      {/* 0. Barra Rápida de Gestão exclusiva para Administrador logado */}
+      {isAdmin && (
+        <aside className="w-full bg-[#0a1a0f] border-b border-emerald-900/60 px-4 sm:px-6 py-2.5 shadow-md">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FACC15] animate-pulse"></span>
+              <span className="font-black text-[#FACC15] uppercase tracking-wider text-[11px]">
+                Modo Administrador Ativo
+              </span>
+              <span className="hidden md:inline text-neutral-400">• Acesso Rápido ao Painel</span>
+            </div>
 
-        <div className="max-w-5xl mx-auto relative z-10 flex flex-col items-center text-center space-y-6 sm:space-y-8">
-          {/* Kicker Editorial */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-widest"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#10B981]" />
-            <span>A plataforma oficial de sorteios auditados</span>
-          </motion.div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/admin/dashboard"
+                className="px-3 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 font-bold border border-emerald-800/60 transition-colors flex items-center gap-1.5"
+              >
+                <span>📊 Dashboard</span>
+              </Link>
+              <Link
+                href="/admin/desempenho"
+                className="px-3 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 font-bold border border-emerald-800/60 transition-colors flex items-center gap-1.5"
+              >
+                <span>📈 Desempenho</span>
+              </Link>
+              <Link
+                href="/admin/campanhas"
+                className="px-3 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 font-bold border border-emerald-800/60 transition-colors flex items-center gap-1.5"
+              >
+                <span>🎫 Campanhas &amp; Fotos</span>
+              </Link>
+              <Link
+                href="/admin/ganhadores"
+                className="px-3 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 font-bold border border-emerald-800/60 transition-colors flex items-center gap-1.5"
+              >
+                <span>🏆 Ganhadores</span>
+              </Link>
+            </div>
+          </div>
+        </aside>
+      )}
 
-          {/* Título Gigante Apple */}
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#1D1D1F] dark:text-white leading-[1.08] max-w-4xl"
-          >
-            A nova era dos sorteios online. Simples, auditado e real.
-          </motion.h1>
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-10">
+        {/* 1. HERO CARD — MAIOR PRÊMIO ATIVO */}
+        {loading ? (
+          <div className="w-full h-96 rounded-3xl bg-neutral-900 border border-neutral-800 animate-pulse"></div>
+        ) : heroCampaign ? (
+          <section className="w-full relative rounded-3xl overflow-hidden shadow-2xl bg-[#0D1117] border border-neutral-800">
+            <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
+              {/* Left Image Side */}
+              <Link
+                href={`/campanha/${heroCampaign.id}`}
+                className="lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] lg:min-h-full overflow-hidden bg-black group block"
+              >
+                <img
+                  src={heroCampaign.coverImageUrl}
+                  alt={heroCampaign.title}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent lg:hidden"></div>
 
-          {/* Subtítulo Amplo com Respiro Visual */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-xl text-slate-600 dark:text-slate-400 font-normal max-w-2xl leading-relaxed"
-          >
-            Criamos o <strong>Bolinha da Sorte</strong> para elevar a transparência das rifas no Brasil: exatamente 10.000 cotas por ação, extrações públicas pela Loteria Federal e baixa imediata via Pix sem precisar enviar comprovante.
-          </motion.p>
-
-          {/* Botões Pílula Limpos de Ação */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-3 pt-2"
-          >
-            <a
-              href="#campanhas"
-              className="px-7 py-3.5 rounded-full bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-sm sm:text-base transition-all shadow-md hover:shadow-lg shadow-emerald-500/20 active:scale-95 inline-flex items-center gap-2"
-            >
-              <span>Ver Campanhas Abertas</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#como-funciona"
-              className="px-6 py-3.5 rounded-full bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#20232A] text-[#1D1D1F] dark:text-white border border-slate-200 dark:border-neutral-800 font-bold text-sm sm:text-base transition-all shadow-xs inline-flex items-center gap-1.5"
-            >
-              <span>Como Funciona</span>
-            </a>
-          </motion.div>
-
-          {/* Card Destaque Cinematográfico da Campanha Principal */}
-          {heroCampaign && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="w-full mt-6 rounded-3xl overflow-hidden bg-white dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-xl dark:shadow-2xl text-left"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                {/* Imagem do Prêmio */}
-                <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] bg-neutral-900 overflow-hidden">
-                  <img
-                    src={heroCampaign.coverImageUrl || "/images/logo-bs.png"}
-                    alt={heroCampaign.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3.5 py-1.5 rounded-full bg-amber-400 text-neutral-950 text-xs font-black uppercase tracking-wider shadow-md flex items-center gap-1.5">
-                      <Trophy className="w-3.5 h-3.5" />
-                      Prêmio em Destaque
-                    </span>
-                  </div>
+                {/* Micro Floating Badges */}
+                <div className="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FACC15] text-neutral-950 text-xs shadow-lg uppercase tracking-wider font-black">
+                    <Trophy className="w-3.5 h-3.5 text-neutral-950" />
+                    MAIOR PRÊMIO ATIVO
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10B981] text-white text-xs shadow-lg font-bold">
+                    <Flame className="w-3.5 h-3.5" />
+                    Adquira Já!
+                  </span>
                 </div>
 
-                {/* Conteúdo Institucional do Prêmio */}
-                <div className="lg:col-span-5 p-6 sm:p-8 space-y-4 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <span className="text-[11px] font-black uppercase tracking-widest text-[#10B981] block">
-                      EDIÇÃO ATUAL • NÚMEROS DE 0000 A 9999
+                {/* Bottom image metadata for desktop */}
+                <div className="hidden lg:flex absolute bottom-5 left-6 right-6 items-center justify-between text-white p-3.5 rounded-2xl bg-black/80 backdrop-blur-md border border-white/10 shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-neutral-400 uppercase font-bold tracking-wider">
+                        Auditoria Oficial
+                      </p>
+                      <p className="text-xs font-extrabold text-white">
+                        Loteria Federal &bull; Números de 0000 a 9999
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-emerald-400 font-extrabold">
+                      Edição Especial
+                    </p>
+                    <p className="text-[11px] text-neutral-300">
+                      Cotas Instantâneas Ativas
+                    </p>
+                  </div>
+                </div>
+              </Link>
+
+              {/* Right Content & Action Panel */}
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-[#0D1117]">
+                <div className="space-y-4">
+                  {/* Category & Date */}
+                  <div className="flex items-center justify-between">
+                    <span className="px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-bold uppercase tracking-wider">
+                      {heroCampaign.subtitle || "Edição Especial"}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#1D1D1F] dark:text-white leading-snug">
+                    <span className="flex items-center gap-1.5 text-xs text-[#10B981] font-bold bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded-full">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {new Date(heroCampaign.drawDate).toLocaleDateString("pt-BR", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </div>
+
+                  {/* Titles */}
+                  <div>
+                    <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
                       {heroCampaign.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                    </h1>
+                    <p className="text-xs sm:text-sm text-neutral-400 mt-1.5 line-clamp-3 leading-relaxed">
                       {heroCampaign.description}
                     </p>
                   </div>
 
-                  {/* Informações de Preço e Extração */}
-                  <div className="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-[#000000] border border-slate-200/80 dark:border-neutral-800 space-y-1.5">
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-500 dark:text-slate-400">Valor da Cota:</span>
-                      <span className="font-extrabold text-base text-emerald-700 dark:text-[#10B981]">
-                        R$ {heroCampaign.ticketPrice.toFixed(2).replace(".", ",")}
+                  {/* Price & Highlight Box */}
+                  <div className="p-4 rounded-2xl bg-black border border-neutral-800 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase text-neutral-400 font-bold tracking-wider block">
+                        Valor por Cota
                       </span>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-sm font-bold text-neutral-400">R$</span>
+                        <span className="text-3xl font-black text-[#10B981] tracking-tight">
+                          {heroCampaign.ticketPrice.toFixed(2).replace(".", ",")}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-500 dark:text-slate-400">Data do Sorteio:</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">
-                        {new Date(heroCampaign.drawDate).toLocaleDateString("pt-BR")} (Loteria Federal)
+                    <div className="text-right">
+                      <span className="inline-flex items-center gap-1 text-amber-300 text-[11px] font-extrabold bg-amber-950/60 border border-amber-800/60 px-2.5 py-1 rounded-lg">
+                        <Sparkles className="w-3 h-3 text-amber-400" /> Cotas Premiadas
                       </span>
+                      <p className="text-[11px] text-neutral-400 mt-1">
+                        Até R$ 10.000 no Pix na hora
+                      </p>
                     </div>
                   </div>
 
-                  {/* Botão Pílula Limpo para a Página de Compra */}
+                  {/* Real-time Progress Bar */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      <span className="text-neutral-400 flex items-center gap-1">
+                        <Flame className="w-4 h-4 text-[#10B981]" />
+                        Andamento das Vendas
+                      </span>
+                      <span className="text-[#10B981] font-extrabold">
+                        {heroCampaign.percentSold}% Vendido
+                      </span>
+                    </div>
+                    <div className="w-full h-3 rounded-full bg-neutral-900 border border-neutral-800 overflow-hidden p-0.5">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#0E7A3E] to-[#10B981] transition-all duration-1000 shadow-sm"
+                        style={{ width: `${Math.max(5, heroCampaign.percentSold)}%` }}
+                      ></div>
+                    </div>
+                    <p className="text-[11px] text-neutral-400 text-right">
+                      Restam poucos bilhetes de 0000 a 9999!
+                    </p>
+                  </div>
+
+                  {/* Quick Preset Buttons preview */}
+                  <div className="space-y-1.5 pt-1">
+                    <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider block">
+                      Escolha rápida de cotas
+                    </span>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <Link
+                        href={`/campanha/${heroCampaign.id}?qty=50`}
+                        className="py-2 rounded-xl bg-neutral-900 hover:bg-emerald-950/70 hover:text-emerald-300 border border-neutral-800 text-xs font-bold text-neutral-200 text-center transition-all"
+                      >
+                        +50
+                      </Link>
+                      <Link
+                        href={`/campanha/${heroCampaign.id}?qty=100`}
+                        className="py-2 rounded-xl bg-neutral-900 hover:bg-emerald-950/70 hover:text-emerald-300 border border-neutral-800 text-xs font-bold text-neutral-200 text-center transition-all"
+                      >
+                        +100
+                      </Link>
+                      <Link
+                        href={`/campanha/${heroCampaign.id}?qty=500`}
+                        className="py-2 rounded-xl bg-emerald-950/70 text-[#10B981] border border-emerald-700/70 hover:bg-[#10B981] hover:text-white text-xs font-black text-center transition-all relative"
+                      >
+                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-amber-400 text-neutral-950 text-[8px] font-black uppercase">
+                          TOP
+                        </span>
+                        +500
+                      </Link>
+                      <Link
+                        href={`/campanha/${heroCampaign.id}?qty=1000`}
+                        className="py-2 rounded-xl bg-neutral-900 hover:bg-emerald-950/70 hover:text-emerald-300 border border-neutral-800 text-xs font-bold text-neutral-200 text-center transition-all"
+                      >
+                        +1.000
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action CTA Button */}
+                <div className="pt-6 space-y-2">
                   <Link
                     href={`/campanha/${heroCampaign.id}`}
-                    className="w-full py-3.5 px-6 rounded-full bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-sm sm:text-base text-center transition-all shadow-md hover:shadow-lg active:scale-98 inline-flex items-center justify-center gap-2"
+                    className="w-full py-4 px-6 rounded-2xl bg-[#10B981] hover:bg-[#0E7A3E] text-white text-base font-extrabold transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(16,185,129,0.3)] active:scale-[0.98]"
                   >
-                    <span>Participar Desta Edição</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Comprar agora / Participar do Sorteio</span>
+                    <ArrowRight className="w-5 h-5" />
                   </Link>
+
+                  <p className="text-[11px] text-neutral-400 text-center flex items-center justify-center gap-1">
+                    <Zap className="w-3.5 h-3.5 text-[#10B981]" />
+                    <span>Pagamento instantâneo via Pix com confirmação automática.</span>
+                  </p>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 2. OS 3 NÚMEROS QUE DEFINEM O BOLINHA DA SORTE                             */}
-      {/* ========================================================================= */}
-      <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#000000] border-b border-neutral-900 transition-colors duration-200">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-neutral-800">
-            <div className="pt-6 md:pt-0 md:pr-8 space-y-2">
-              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#10B981]">
-                10.000
-              </span>
-              <h4 className="text-base font-bold text-[#1D1D1F] dark:text-white">
-                Cotas Exatas de 0000 a 9999
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Sem sorteios com milhões de números impossíveis. Limite rigoroso de cotas para maximizar sua chance real de vitória.
-              </p>
             </div>
 
-            <div className="pt-6 md:pt-0 md:px-8 space-y-2">
-              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#10B981]">
-                3 seg
-              </span>
-              <h4 className="text-base font-bold text-[#1D1D1F] dark:text-white">
-                Baixa Automática via Pix
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Integração direta com o Banco Central e Mercado Pago. Você paga no app do banco e suas cotas são liberadas na hora, sem envio de comprovante.
-              </p>
-            </div>
+            {/* Micro-cards de Vantagens da Campanha */}
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-800 bg-black/60 border-t border-neutral-800">
+              <div className="p-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-neutral-900 text-[#10B981] flex items-center justify-center shrink-0 border border-neutral-800">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white">
+                    100% Auditado pela Loteria Federal
+                  </h4>
+                  <p className="text-[11px] text-neutral-400">
+                    Sorteio baseado na extração oficial da CEF
+                  </p>
+                </div>
+              </div>
 
-            <div className="pt-6 md:pt-0 md:pl-8 space-y-2">
-              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#10B981]">
-                100%
-              </span>
-              <h4 className="text-base font-bold text-[#1D1D1F] dark:text-white">
-                Auditado pela Loteria Federal
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Resultados públicos e transparentes atrelados diretamente à extração oficial da Caixa Econômica Federal (CEF).
-              </p>
+              <div className="p-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-neutral-900 text-amber-400 flex items-center justify-center shrink-0 border border-neutral-800">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white">
+                    Cotas Premiadas Instantâneas
+                  </h4>
+                  <p className="text-[11px] text-neutral-400">
+                    Comprou a cota premiada, recebeu o PIX na hora
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-neutral-900 text-[#10B981] flex items-center justify-center shrink-0 border border-neutral-800">
+                  <Zap className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white">
+                    Pagamento Instantâneo via PIX
+                  </h4>
+                  <p className="text-[11px] text-neutral-400">
+                    Seus números confirmados em menos de 10 segundos
+                  </p>
+                </div>
+              </div>
             </div>
+          </section>
+        ) : null}
+
+        {/* 2. BARRA DE BUSCA E FILTROS */}
+        <section className="w-full flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0D1117] p-4 sm:p-5 rounded-2xl shadow-xl border border-neutral-800">
+          {/* Tabs Filter */}
+          <div className="flex items-center gap-1.5 p-1 bg-black rounded-xl border border-neutral-800 shrink-0 overflow-x-auto">
+            <button
+              onClick={() => setFilterTab("all")}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                filterTab === "all"
+                  ? "bg-[#10B981] text-white shadow-sm"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              Todas as Campanhas
+            </button>
+            <button
+              onClick={() => setFilterTab("active")}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                filterTab === "active"
+                  ? "bg-[#10B981] text-white shadow-sm"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              <span>Em Andamento</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
+            </button>
+            <button
+              onClick={() => setFilterTab("completed")}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                filterTab === "completed"
+                  ? "bg-neutral-700 text-white shadow-sm"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              Concluídas / Encerradas
+            </button>
           </div>
-        </div>
-      </section>
 
-      {/* ========================================================================= */}
-      {/* 3. OS 4 PILARES DE SEGURANÇA E CONFIANÇA (ESTILO APPLE)                   */}
-      {/* ========================================================================= */}
-      <section
-        id="como-funciona"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#000000] text-white border-b border-neutral-900 transition-colors duration-200"
-      >
-        <div className="max-w-5xl mx-auto space-y-16">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-[11px] font-black uppercase tracking-widest text-[#10B981] block">
-              COMO FUNCIONA O BOLINHA DA SORTE
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-              Construído com base na transparência e tecnologia.
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Conheça os pilares que garantem a legitimidade de cada sorteio do início ao fim.
-            </p>
+          {/* Search Input */}
+          <div className="relative w-full md:max-w-md">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar por prêmio (Hilux, Ducati, Porsche, Pix)..."
+              className="w-full pl-10 pr-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#10B981] transition-all placeholder:text-neutral-500"
+            />
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {/* Pilar 1: Numeração de 4 Dígitos */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-[#10B981] border border-emerald-500/20 flex items-center justify-center">
-                  <Ticket className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold">1. Numeração de 0000 a 9999</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Toda campanha possui um teto de exatamente 10.000 bilhetes. Não existem números com 7 ou 8 dígitos: cada participante concorre em uma faixa palpável e auditável de 0000 até 9999.
-                </p>
-              </div>
-
-              {/* Mockup Interativo dos Bilhetes */}
-              <div className="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-[#000000] border border-slate-200/80 dark:border-neutral-800 space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono font-bold">
-                  <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-800 text-slate-800 dark:text-neutral-200 shadow-2xs">
-                    #0145
-                  </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-800 text-slate-800 dark:text-neutral-200 shadow-2xs">
-                    #3890
-                  </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-800 text-slate-800 dark:text-neutral-200 shadow-2xs">
-                    #7124
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-amber-400 text-neutral-950 font-black text-xs text-center shadow-sm flex items-center justify-center gap-1.5">
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>#5042 🏆 Cota Premiada Instantânea no Pix</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Pilar 2: Baixa Automática Instantânea */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-[#10B981] border border-emerald-500/20 flex items-center justify-center">
-                  <Zap className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold">2. Baixa Automática sem Comprovante</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Esqueça a dor de cabeça de enviar prints no WhatsApp. O sistema se conecta via Webhook oficial à rede bancária do Pix: no momento em que seu banco confirma o pagamento, suas cotas são homologadas instantaneamente.
-                </p>
-              </div>
-
-              {/* Mockup do QR Code e Confirmação */}
-              <div className="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-[#000000] border border-slate-200/80 dark:border-neutral-800 flex items-center justify-between gap-3">
-                <div className="w-11 h-11 p-1 bg-white rounded-lg shadow-xs flex items-center justify-center shrink-0">
-                  <QRCodeSVG value="https://bolinhadasorte.com.br" size={38} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate font-mono">
-                    Chave: {OFFICIAL_PIX_KEY_DISPLAY}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#10B981]">
-                    <CheckCircle className="w-3.5 h-3.5" />
-                    Compensação em Tempo Real
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Pilar 3: Auditoria pela Loteria Federal */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-[#10B981] border border-emerald-500/20 flex items-center justify-center">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold">3. Auditoria pela Loteria Federal</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Não utilizamos globos caseiros ou sorteadores aleatórios internos. O bilhete premiado é extraído diretamente dos 4 dígitos finais do 1º prêmio oficial divulgado pela Caixa Econômica Federal na data informada.
-                </p>
-              </div>
-
-              {/* Mockup da Extração CEF */}
-              <div className="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-[#000000] border border-slate-200/80 dark:border-neutral-800 space-y-1">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase block">
-                  Regra Oficial de Apuração
-                </span>
-                <p className="text-xs font-mono font-bold text-slate-800 dark:text-neutral-200">
-                  1º Prêmio CEF: 4<strong>8921</strong> ➔ Cota Ganhadora: #8921
-                </p>
-              </div>
-            </div>
-
-            {/* Pilar 4: Proteção LGPD Rigorosa */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-[#10B981] border border-emerald-500/20 flex items-center justify-center">
-                  <Lock className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold">4. Privacidade e Blindagem LGPD</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Sua segurança é nossa prioridade. Todos os telefones são estritamente mascarados no servidor antes de qualquer exibição pública no formato (XX) *****-****, e o CPF do comprador jamais é divulgado.
-                </p>
-              </div>
-
-              {/* Mockup do Mascaramento LGPD */}
-              <div className="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-[#000000] border border-slate-200/80 dark:border-neutral-800 space-y-1 text-xs font-mono">
-                <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
-                  <span>TELEFONE SANITIZADO:</span>
-                  <span className="text-[#10B981] font-bold">LGPD COMPLIANT</span>
-                </div>
-                <p className="font-bold text-slate-800 dark:text-neutral-200">
-                  Nome do Ganhador • (75) *****-****
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 4. VITRINE DE CAMPANHAS ATIVAS (FORMATO EDITORIAL MINIMALISTA)            */}
-      {/* ========================================================================= */}
-      <section
-        id="campanhas"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#000000] text-white border-b border-neutral-900 transition-colors duration-200"
-      >
-        <div className="max-w-5xl mx-auto space-y-12">
-          {/* Header com Filtros em Pílula */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-            <div className="space-y-2">
-              <span className="text-[11px] font-black uppercase tracking-widest text-[#10B981] block">
-                PREMIAÇÕES DISPONÍVEIS
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                Escolha a sua cota da sorte
+        {/* 3. LISTAGEM SECUNDÁRIA DE SORTEIOS */}
+        <section id="campanhas" className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                Sorteios Disponíveis &amp; Anteriores
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Acesse a página da campanha e garanta sua reserva em poucos segundos.
+              <p className="text-xs sm:text-sm text-neutral-400">
+                Escolha a sua sorte e garanta seus bilhetes antes que acabem
               </p>
-            </div>
-
-            {/* Filtros em Pílula */}
-            <div className="flex items-center gap-1 p-1 bg-[#F5F5F7] dark:bg-[#16181D] rounded-full border border-slate-200 dark:border-neutral-800 self-start sm:self-auto">
-              <button
-                type="button"
-                onClick={() => setFilterTab("all")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  filterTab === "all"
-                    ? "bg-[#1D1D1F] dark:bg-white text-white dark:text-slate-950 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
-                }`}
-              >
-                Todas
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterTab("active")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  filterTab === "active"
-                    ? "bg-[#10B981] text-white shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
-                }`}
-              >
-                Disponíveis
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterTab("completed")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  filterTab === "completed"
-                    ? "bg-slate-700 text-white shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
-                }`}
-              >
-                Concluídas
-              </button>
             </div>
           </div>
 
-          {/* Grid Editorial das Ações */}
           {filteredCampaigns.length === 0 ? (
-            <div className="p-12 text-center rounded-3xl bg-[#F5F5F7] dark:bg-[#16181D] border border-slate-200 dark:border-neutral-800 space-y-2">
-              <Trophy className="w-10 h-10 text-slate-400 dark:text-slate-600 mx-auto" />
-              <p className="text-sm font-bold">Nenhuma campanha neste filtro no momento.</p>
+            <div className="p-12 text-center bg-[#0D1117] rounded-3xl border border-neutral-800 shadow-sm space-y-2">
+              <Trophy className="w-10 h-10 text-neutral-600 mx-auto" />
+              <p className="text-sm font-bold text-white">
+                Nenhuma campanha encontrada com esse filtro.
+              </p>
+              <p className="text-xs text-neutral-400">
+                Tente alterar os termos da busca ou selecionar outra aba.
+              </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredCampaigns.map((camp) => {
                 const isCompleted = camp.status === "COMPLETED";
 
                 return (
                   <article
                     key={camp.id}
-                    className="flex flex-col rounded-3xl overflow-hidden bg-[#F5F5F7] dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm hover:shadow-xl transition-all duration-300 group"
+                    className="flex flex-col bg-[#0D1117] rounded-2xl overflow-hidden shadow-xl hover:border-neutral-700 transition-all duration-300 border border-neutral-800 group"
                   >
-                    <div className="relative aspect-[16/10] bg-neutral-900 overflow-hidden">
+                    {/* Card Image */}
+                    <Link
+                      href={`/campanha/${camp.id}`}
+                      className="relative h-56 bg-black overflow-hidden block"
+                    >
                       <img
-                        src={camp.coverImageUrl || "/images/logo-bs.png"}
+                        src={camp.coverImageUrl}
                         alt={camp.title}
-                        className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute top-4 left-4">
+
+                      {/* Status Badges */}
+                      <div className="absolute top-3 left-3 flex gap-2">
                         {isCompleted ? (
-                          <span className="px-3 py-1 rounded-full bg-[#2D3133] text-white text-[11px] font-black uppercase tracking-wider shadow-sm">
+                          <span className="px-3 py-1 rounded-md bg-neutral-900/90 border border-neutral-700 text-neutral-200 text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow-md">
+                            <CheckCircle className="w-3.5 h-3.5" />
                             Concluído
                           </span>
                         ) : (
-                          <span className="px-3.5 py-1 rounded-full bg-[#0E7A3E] text-white text-[11px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                          <span className="px-3 py-1 rounded-md bg-[#10B981] text-white text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow-md">
+                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
                             Adquira já!
                           </span>
                         )}
                       </div>
 
-                      <div className="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-black/85 backdrop-blur-md text-white text-xs font-black shadow-md">
-                        R$ {camp.ticketPrice.toFixed(2).replace(".", ",")} / cota
-                      </div>
-                    </div>
-
-                    <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                          <span className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-[#10B981]">
-                            <Calendar className="w-3.5 h-3.5" />
-                            Sorteio: {new Date(camp.drawDate).toLocaleDateString("pt-BR")}
+                      {/* Ticket price or Draw Date overlay */}
+                      <div className="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/85 backdrop-blur-md text-white font-extrabold text-xs shadow-md border border-white/10">
+                        {isCompleted ? (
+                          <span>Sorteio Realizado</span>
+                        ) : (
+                          <span>
+                            R$ {camp.ticketPrice.toFixed(2).replace(".", ",")}{" "}
+                            <span className="font-normal text-neutral-400 text-[10px]">
+                              / cota
+                            </span>
                           </span>
-                          <span>Loteria Federal</span>
+                        )}
+                      </div>
+                    </Link>
+
+                    {/* Card Body */}
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-neutral-400 text-xs">
+                          <span className="flex items-center gap-1 text-[#10B981] font-bold">
+                            <Calendar className="w-3.5 h-3.5" />
+                            Sorteio:{" "}
+                            {new Date(camp.drawDate).toLocaleDateString("pt-BR", {
+                              day: "2-digit",
+                              month: "2-digit",
+                              year: "numeric",
+                            })}
+                          </span>
+                          <span className="font-medium text-[11px]">Loteria Federal</span>
                         </div>
 
-                        <h3 className="text-xl font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#10B981] transition-colors">
+                        <h3 className="font-extrabold text-base text-white line-clamp-2 group-hover:text-[#10B981] transition-colors">
                           {camp.title}
                         </h3>
 
-                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                        <p className="text-xs text-neutral-400 line-clamp-2">
                           {camp.description}
                         </p>
                       </div>
 
-                      <div className="pt-2">
+                      {/* Progress or Winner Card */}
+                      <div className="space-y-3 pt-2 border-t border-neutral-800">
+                        {isCompleted ? (
+                          <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2.5">
+                            <Trophy className="w-5 h-5 text-amber-400 shrink-0" />
+                            <div className="overflow-hidden">
+                              <p className="text-[10px] text-neutral-400 font-bold uppercase">
+                                Ganhador Oficial
+                              </p>
+                              <p className="text-xs font-bold text-white truncate">
+                                {camp.winner?.winnerName || "Ganhador Homologado"}{" "}
+                                <span className="text-[#10B981] font-mono font-normal">
+                                  (Cota #{camp.winner?.winningTicketNumber || "0000"})
+                                </span>
+                              </p>
+                            </div>
+                          </div>
+                        ) : (
+                          <div>
+                            <div className="flex justify-between text-xs font-bold mb-1">
+                              <span className="text-neutral-400">Vendido</span>
+                              <span className="text-[#10B981] font-extrabold">
+                                {camp.percentSold}%
+                              </span>
+                            </div>
+                            <div className="w-full h-2 rounded-full bg-neutral-900 border border-neutral-800 overflow-hidden">
+                              <div
+                                className="h-full bg-[#10B981] rounded-full transition-all duration-700"
+                                style={{ width: `${Math.max(5, camp.percentSold)}%` }}
+                              ></div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Button */}
                         <Link
                           href={`/campanha/${camp.id}`}
-                          className="w-full py-3.5 px-5 rounded-full bg-[#1D1D1F] hover:bg-black dark:bg-white dark:hover:bg-slate-200 text-white dark:text-[#1D1D1F] font-extrabold text-xs text-center transition-all shadow-sm active:scale-98 flex items-center justify-center gap-2"
+                          className={`w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 shadow-sm active:scale-95 ${
+                            isCompleted
+                              ? "bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200"
+                              : "bg-[#10B981] hover:bg-[#0E7A3E] text-white shadow-emerald-900/20"
+                          }`}
                         >
-                          <span>{isCompleted ? "Ver Resultado do Sorteio" : "Participar Desta Ação"}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <span>{isCompleted ? "Ver Resultado e Detalhes" : "Participar do Sorteio"}</span>
+                          <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
                     </div>
@@ -555,162 +568,8 @@ export default function EditorialLandingPage() {
               })}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 5. MURAL DE GANHADORES COM PROTEÇÃO LGPD                                  */}
-      {/* ========================================================================= */}
-      <section
-        id="ganhadores"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#F5F5F7] dark:bg-[#000000] text-[#1D1D1F] dark:text-white border-b border-slate-200/80 dark:border-neutral-900 transition-colors duration-200"
-      >
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-[11px] font-black uppercase tracking-widest text-[#10B981] block">
-                HISTÓRICO REAL
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                Galeria de Ganhadores
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Pessoas reais contempladas em sorteios públicos e auditados pela Loteria Federal.
-              </p>
-            </div>
-
-            <Link
-              href="/ganhadores"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-[#10B981] hover:underline self-start sm:self-auto"
-            >
-              <span>Ver todos os resultados oficiais</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {winners.length === 0 ? (
-            <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#16181D] border border-slate-200 dark:border-neutral-800 space-y-2">
-              <Trophy className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
-              <p className="text-sm font-bold">Os próximos ganhadores serão exibidos aqui após a apuração.</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {winners.slice(0, 3).map((w, idx) => (
-                <article
-                  key={idx}
-                  className="rounded-3xl overflow-hidden bg-white dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm flex flex-col justify-between"
-                >
-                  <div className="relative h-48 bg-neutral-950 flex items-center justify-center overflow-hidden">
-                    {w.winnerPhotoUrl ? (
-                      <img
-                        src={w.winnerPhotoUrl}
-                        alt={w.winnerName}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center text-center p-4 space-y-2">
-                        <div className="w-14 h-14 rounded-full bg-linear-to-tr from-amber-500 to-yellow-300 flex items-center justify-center shadow-md">
-                          <Trophy className="w-7 h-7 text-neutral-950" />
-                        </div>
-                        <span className="text-white text-[11px] font-bold uppercase tracking-wider">
-                          Ganhador Homologado
-                        </span>
-                      </div>
-                    )}
-                    <div className="absolute bottom-3 right-3 bg-black/85 backdrop-blur-md px-3 py-1 rounded-full text-white font-mono text-xs font-black shadow-md border border-white/10">
-                      Cota: #{w.winningTicketNumber}
-                    </div>
-                  </div>
-
-                  <div className="p-5 space-y-3">
-                    <div>
-                      <h4 className="font-extrabold text-base text-[#1D1D1F] dark:text-white">
-                        {w.winnerName}
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1.5 mt-0.5">
-                        <Phone className="w-3.5 h-3.5 text-[#10B981]" />
-                        <span>{w.maskedPhone}</span>
-                      </p>
-                    </div>
-
-                    <div className="p-3 rounded-2xl bg-[#F5F5F7] dark:bg-[#000000] border border-slate-100 dark:border-neutral-800 text-xs">
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">
-                        Prêmio Entregue
-                      </span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200 line-clamp-1">
-                        {w.campaignTitle}
-                      </span>
-                    </div>
-
-                    <p className="text-[11px] text-slate-400 text-right">
-                      {new Date(w.awardedAt).toLocaleDateString("pt-BR")}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 6. FAQ OFICIAL MINIMALISTA COM OS TEXTOS OBRIGATÓRIOS                      */}
-      {/* ========================================================================= */}
-      <section
-        id="duvidas"
-        className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#000000] text-white transition-colors duration-200"
-      >
-        <div className="max-w-3xl mx-auto space-y-12">
-          <div className="text-center space-y-3">
-            <span className="text-[11px] font-black uppercase tracking-widest text-[#10B981] block">
-              DÚVIDAS FREQUENTES
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Tudo o que você precisa saber
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Respostas claras e oficiais para participar com total segurança.
-            </p>
-          </div>
-
-          <div className="border-t border-slate-200 dark:border-neutral-800 divide-y divide-slate-200 dark:divide-neutral-800">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="py-5">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full flex items-center justify-between text-left gap-4 cursor-pointer group"
-                >
-                  <span className="text-base sm:text-lg font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#10B981] transition-colors">
-                    {faq.title}
-                  </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                      openFaq === idx ? "rotate-180 text-[#10B981]" : ""
-                    }`}
-                  />
-                </button>
-                {openFaq === idx && (
-                  <div className="pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {faq.content}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* CTA Final Institucional */}
-          <div className="pt-8 text-center">
-            <a
-              href="#campanhas"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 active:scale-95 transition-all"
-            >
-              <span>Explorar Campanhas Disponíveis</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

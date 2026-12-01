@@ -61,13 +61,12 @@ export default function Header() {
     }
   };
 
-  // Links suaves de navegação desktop
+  // Links de navegação do Site Principal
   const desktopNavLinks = [
-    { href: "/", label: "Início" },
-    { href: pathname === "/" ? "#campanhas" : "/#campanhas", label: "Campanhas" },
-    { href: pathname === "/" ? "#como-funciona" : "/#como-funciona", label: "Como Funciona" },
+    { href: "/", label: "Campanhas" },
+    { href: "/minhas-compras", label: "Minhas Compras" },
     { href: "/ganhadores", label: "Ganhadores" },
-    { href: pathname === "/" ? "#duvidas" : "/ajuda", label: "Dúvidas" },
+    { href: "/ajuda", label: "Ajuda" },
   ];
 
   // 4 Links rápidos na linha secundária mobile (< 640px)
