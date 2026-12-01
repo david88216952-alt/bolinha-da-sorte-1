@@ -501,9 +501,7 @@ export default function EditorialLandingPage() {
                       <img
                         src={camp.coverImageUrl || "/images/logo-bs.png"}
                         alt={camp.title}
-                        className={`w-full h-full object-cover group-hover:scale-102 transition-transform duration-500 ${
-                          isCompleted ? "grayscale" : ""
-                        }`}
+                        className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                       />
                       <div className="absolute top-4 left-4">
                         {isCompleted ? (
