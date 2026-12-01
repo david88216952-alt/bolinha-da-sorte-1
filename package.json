@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma db push --skip-generate && tsx prisma/seed.ts --if-empty && next build",
+    "build": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && prisma db push --skip-generate && tsx prisma/seed.ts --if-empty && next build",
     "start": "prisma db push --skip-generate && tsx prisma/seed.ts --if-empty && next start",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",

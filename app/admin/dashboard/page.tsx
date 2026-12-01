@@ -187,7 +187,7 @@ export default function AdminDashboardPage() {
             <Filter className="w-4 h-4 text-[#10B981] shrink-0" />
             <label
               htmlFor="campaignFilter"
-              className="text-xs font-bold text-slate-700 whitespace-nowrap"
+              className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap"
             >
               Campanha:
             </label>
@@ -195,11 +195,13 @@ export default function AdminDashboardPage() {
               id="campaignFilter"
               value={selectedCampaignId}
               onChange={(e) => setSelectedCampaignId(e.target.value)}
-              className="text-xs font-semibold text-slate-900 bg-transparent border-none focus:outline-none cursor-pointer pr-3"
+              className="text-xs font-semibold text-slate-900 dark:text-white bg-white dark:bg-[#111827] border-none focus:outline-none cursor-pointer pr-3"
             >
-              <option value="all">Todas as Campanhas</option>
+              <option value="all" className="bg-white dark:bg-[#111827] text-slate-900 dark:text-white">
+                Todas as Campanhas
+              </option>
               {campaignsList.map((camp: any) => (
-                <option key={camp.id} value={camp.id}>
+                <option key={camp.id} value={camp.id} className="bg-white dark:bg-[#111827] text-slate-900 dark:text-white">
                   {camp.title}
                 </option>
               ))}
