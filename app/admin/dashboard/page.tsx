@@ -229,7 +229,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setToastMessage(null)}
-              className="text-slate-400 hover:text-slate-600 cursor-pointer"
+              className="text-slate-400 hover:text-slate-600 dark:text-slate-300 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -519,7 +519,7 @@ export default function AdminDashboardPage() {
                         className={`w-full rounded-t-xl transition-all duration-300 ${
                           d.revenue > 0
                             ? "bg-linear-to-t from-emerald-600 to-[#10B981] group-hover:from-emerald-500 group-hover:to-emerald-400 shadow-md shadow-emerald-500/20"
-                            : "bg-slate-200/70 dark:bg-slate-700/50 group-hover:bg-slate-300 dark:group-hover:bg-slate-600"
+                            : "bg-slate-200/70 dark:bg-slate-700/50 group-hover:bg-slate-300 dark:hover:bg-slate-700 dark:group-hover:bg-slate-600"
                         }`}
                         style={{ height: `${heightPercent}%` }}
                       ></div>
@@ -557,7 +557,7 @@ export default function AdminDashboardPage() {
         <section className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 Últimas Vendas em Tempo Real
               </h3>
               <p className="text-xs text-slate-400">
@@ -599,20 +599,20 @@ export default function AdminDashboardPage() {
                     const isApproving = approvingOrderId === tx.id;
 
                     return (
-                      <tr key={tx.id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3.5 px-3 font-bold text-slate-900">
+                      <tr key={tx.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/70 dark:bg-slate-900 transition-colors">
+                        <td className="py-3.5 px-3 font-bold text-slate-900 dark:text-white">
                           {tx.buyerName}
                         </td>
                         <td
-                          className="py-3.5 px-3 text-slate-600 max-w-[200px] truncate"
+                          className="py-3.5 px-3 text-slate-600 dark:text-slate-300 max-w-[200px] truncate"
                           title={tx.campaignTitle}
                         >
                           {tx.campaignTitle}
                         </td>
-                        <td className="py-3.5 px-3 text-center font-bold text-slate-900">
+                        <td className="py-3.5 px-3 text-center font-bold text-slate-900 dark:text-white">
                           {tx.quantity}
                         </td>
-                        <td className="py-3.5 px-3 text-right font-black text-slate-900">
+                        <td className="py-3.5 px-3 text-right font-black text-slate-900 dark:text-white">
                           R${" "}
                           {Number(tx.totalAmount).toLocaleString("pt-BR", {
                             minimumFractionDigits: 2,
@@ -635,7 +635,7 @@ export default function AdminDashboardPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenTickets(tx.id)}
-                              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-[11px] transition-colors flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg font-bold text-[11px] transition-colors flex items-center gap-1 cursor-pointer"
                               title="Visualizar bilhetes emitidos"
                             >
                               <Eye className="w-3.5 h-3.5 text-slate-500" />
@@ -688,7 +688,7 @@ export default function AdminDashboardPage() {
               {/* Cabeçalho do Modal */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     Bilhetes do Pedido
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -702,7 +702,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTicketModalOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
+                  className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 dark:bg-slate-800 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -722,13 +722,13 @@ export default function AdminDashboardPage() {
                 ) : (
                   <>
                     {/* Resumo do Pedido */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
                       <div>
                         <span className="text-slate-400 block text-[10px] uppercase font-bold">
                           Campanha
                         </span>
                         <span
-                          className="font-bold text-slate-800 truncate block"
+                          className="font-bold text-slate-800 dark:text-slate-100 truncate block"
                           title={selectedOrderDetails.campaign?.title}
                         >
                           {selectedOrderDetails.campaign?.title}
@@ -738,7 +738,7 @@ export default function AdminDashboardPage() {
                         <span className="text-slate-400 block text-[10px] uppercase font-bold">
                           Quantidade
                         </span>
-                        <span className="font-bold text-slate-800">
+                        <span className="font-bold text-slate-800 dark:text-slate-100">
                           {selectedOrderDetails.quantity} cotas
                         </span>
                       </div>
@@ -746,7 +746,7 @@ export default function AdminDashboardPage() {
                         <span className="text-slate-400 block text-[10px] uppercase font-bold">
                           Valor Total
                         </span>
-                        <span className="font-bold text-slate-900">
+                        <span className="font-bold text-slate-900 dark:text-white">
                           R${" "}
                           {Number(selectedOrderDetails.totalAmount).toLocaleString("pt-BR", {
                             minimumFractionDigits: 2,
@@ -772,7 +772,7 @@ export default function AdminDashboardPage() {
                     {/* Exibição dos Bilhetes */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                           Números Emitidos ({selectedOrderDetails.tickets?.length || 0})
                         </span>
                         {selectedOrderDetails.tickets?.some((t: any) => t.isInstantPrize) && (
@@ -809,14 +809,14 @@ export default function AdminDashboardPage() {
                           )}
                         </div>
                       ) : (
-                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-64 overflow-y-auto p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-64 overflow-y-auto p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                           {selectedOrderDetails.tickets.map((t: any) => (
                             <div
                               key={t.id}
                               className={`p-2 rounded-lg text-center font-mono text-xs font-bold border transition-colors ${
                                 t.isInstantPrize
                                   ? "bg-amber-100 border-amber-300 text-amber-900 shadow-2xs"
-                                  : "bg-white border-slate-200 text-slate-800"
+                                  : "bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100"
                               }`}
                             >
                               <span>{t.ticketNumber}</span>
@@ -835,11 +835,11 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Rodapé do Modal */}
-              <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+              <div className="px-6 py-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setTicketModalOpen(false)}
-                  className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold rounded-xl transition-colors cursor-pointer"
                 >
                   Fechar
                 </button>

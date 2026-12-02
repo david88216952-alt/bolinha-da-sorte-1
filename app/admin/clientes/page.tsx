@@ -61,7 +61,7 @@ export default function AdminClientesPage() {
     }
     if (pos === 2) {
       return (
-        <span className="w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-black text-xs flex items-center justify-center shadow-xs">
+        <span className="w-7 h-7 rounded-full bg-slate-300 text-slate-800 dark:text-slate-100 font-black text-xs flex items-center justify-center shadow-xs">
           🥈 2
         </span>
       );
@@ -74,7 +74,7 @@ export default function AdminClientesPage() {
       );
     }
     return (
-      <span className="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center">
+      <span className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center">
         {pos}º
       </span>
     );
@@ -86,7 +86,7 @@ export default function AdminClientesPage() {
         {/* Topo do Módulo */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
           <div>
-            <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               Gestão de Clientes & Ranking de Compradores
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -102,12 +102,12 @@ export default function AdminClientesPage() {
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
                 Clientes Cadastrados
               </span>
-              <p className="text-2xl font-black text-slate-900">{stats.totalClients}</p>
+              <p className="text-2xl font-black text-slate-900 dark:text-white">{stats.totalClients}</p>
               <span className="text-[10px] text-slate-400 font-medium mt-1 block">
                 Total de contas registradas
               </span>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function AdminClientesPage() {
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
                 Maior Comprador
               </span>
-              <p className="text-lg font-black text-slate-900 truncate max-w-[180px]">
+              <p className="text-lg font-black text-slate-900 dark:text-white truncate max-w-[180px]">
                 {stats.topBuyer?.fullName || "—"}
               </p>
               <span className="text-[10px] text-amber-600 font-bold mt-1 block">
@@ -193,7 +193,7 @@ export default function AdminClientesPage() {
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-slate-300"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -205,9 +205,9 @@ export default function AdminClientesPage() {
         {/* Conteúdo da Aba 1: Ranking dos Top Compradores */}
         {activeTab === "RANKING" && (
           <section className="bg-white dark:bg-[#111827] rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Top Compradores da Plataforma
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -249,18 +249,18 @@ export default function AdminClientesPage() {
                     </tr>
                   ) : (
                     ranking.map((buyer: any) => (
-                      <tr key={buyer.userId} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                      <tr key={buyer.userId} className="hover:bg-slate-50/80 dark:bg-slate-900 dark:hover:bg-slate-800/50 transition-colors">
                         <td className="py-3.5 px-4 text-center">
                           <div className="flex justify-center">
                             {getPositionBadge(buyer.position)}
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 font-bold text-slate-900">
+                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
                           {buyer.fullName}
                         </td>
 
-                        <td className="py-3.5 px-4 text-slate-600 font-mono text-[11px]">
+                        <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
                           {buyer.phone}
                         </td>
 
@@ -270,11 +270,11 @@ export default function AdminClientesPage() {
                           </span>
                         </td>
 
-                        <td className="py-3.5 px-4 text-center font-bold text-slate-700">
+                        <td className="py-3.5 px-4 text-center font-bold text-slate-700 dark:text-slate-300">
                           {buyer.totalOrders}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-black text-slate-900 text-sm">
+                        <td className="py-3.5 px-4 text-right font-black text-slate-900 dark:text-white text-sm">
                           R${" "}
                           {Number(buyer.totalSpent).toLocaleString("pt-BR", {
                             minimumFractionDigits: 2,
@@ -337,8 +337,8 @@ export default function AdminClientesPage() {
                     </tr>
                   ) : (
                     clients.map((c: any) => (
-                      <tr key={c.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
-                        <td className="py-3.5 px-4 font-bold text-slate-900">
+                      <tr key={c.id} className="hover:bg-slate-50/80 dark:bg-slate-900 dark:hover:bg-slate-800/50 transition-colors">
+                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
                           {c.fullName}
                           {c.role === "ADMIN" && (
                             <span className="ml-2 px-1.5 py-0.5 bg-slate-800 text-white text-[9px] font-black rounded uppercase">
@@ -348,7 +348,7 @@ export default function AdminClientesPage() {
                         </td>
 
                         <td className="py-3.5 px-4">
-                          <p className="text-slate-800 font-mono text-[11px]">{c.phone}</p>
+                          <p className="text-slate-800 dark:text-slate-100 font-mono text-[11px]">{c.phone}</p>
                           <p className="text-slate-400 text-[10px]">{c.email}</p>
                         </td>
 
@@ -356,7 +356,7 @@ export default function AdminClientesPage() {
                           {new Date(c.createdAt).toLocaleDateString("pt-BR")}
                         </td>
 
-                        <td className="py-3.5 px-4 text-center font-bold text-slate-800">
+                        <td className="py-3.5 px-4 text-center font-bold text-slate-800 dark:text-slate-100">
                           {c.totalPaidOrders}
                         </td>
 
@@ -364,7 +364,7 @@ export default function AdminClientesPage() {
                           {c.totalTicketsBought}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-black text-slate-900">
+                        <td className="py-3.5 px-4 text-right font-black text-slate-900 dark:text-white">
                           R${" "}
                           {Number(c.totalAmountSpent).toLocaleString("pt-BR", {
                             minimumFractionDigits: 2,

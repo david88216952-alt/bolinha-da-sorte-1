@@ -374,10 +374,10 @@ export default function AdminCampanhasPage() {
         {/* Topo da página: Título à esquerda e botão verde à direita */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
           <div>
-            <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               Gerenciamento de Rifas e Prêmios
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Cadastre novos sorteios, atualize fotos dos prêmios e configure pacotes de cotas
             </p>
           </div>
@@ -393,7 +393,7 @@ export default function AdminCampanhasPage() {
         </div>
 
         {/* Abas de Filtro: Todas / Ativas / Encerradas */}
-        <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
           <button
             type="button"
             onClick={() => setFilterTab("ALL")}
@@ -454,7 +454,7 @@ export default function AdminCampanhasPage() {
                 >
                   <div>
                     {/* Imagem do prêmio (aspect-video object-cover) */}
-                    <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
+                    <div className="relative aspect-video w-full bg-slate-100 dark:bg-slate-900 overflow-hidden">
                       <img
                         src={camp.coverImageUrl}
                         alt={camp.title}
@@ -487,7 +487,7 @@ export default function AdminCampanhasPage() {
                     {/* Informações da Campanha */}
                     <div className="p-5 space-y-3">
                       <h3
-                        className="font-bold text-base text-slate-900 truncate leading-snug"
+                        className="font-bold text-base text-slate-900 dark:text-white truncate leading-snug"
                         title={camp.title}
                       >
                         {camp.title}
@@ -495,10 +495,10 @@ export default function AdminCampanhasPage() {
 
                       <div className="grid grid-cols-2 gap-2 text-xs p-2.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-800">
                         <div>
-                          <span className="text-slate-400 text-[10px] uppercase font-bold block">
+                          <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase font-bold block">
                             Valor da Cota
                           </span>
-                          <strong className="text-slate-900 font-extrabold text-sm">
+                          <strong className="text-slate-900 dark:text-white font-extrabold text-sm">
                             R${" "}
                             {Number(camp.ticketPrice).toLocaleString("pt-BR", {
                               minimumFractionDigits: 2,
@@ -506,7 +506,7 @@ export default function AdminCampanhasPage() {
                           </strong>
                         </div>
                         <div>
-                          <span className="text-slate-400 text-[10px] uppercase font-bold block">
+                          <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase font-bold block">
                             Prêmio Estimado
                           </span>
                           <span className="text-[#10B981] font-extrabold text-sm">
@@ -518,13 +518,13 @@ export default function AdminCampanhasPage() {
                   </div>
 
                   {/* Botões de Ação no rodapé do card */}
-                  <div className="p-5 pt-0 border-t border-slate-100 dark:border-slate-800 mt-2 space-y-2">
+                  <div className="p-5 pt-3 border-t border-slate-100 dark:border-slate-800 mt-2 space-y-2">
                     <button
                       type="button"
                       onClick={() => openEditModal(camp)}
                       className="w-full py-2.5 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <FileEdit className="w-3.5 h-3.5 text-slate-600" />
+                      <FileEdit className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                       <span>Editar / Trocar Fotos</span>
                     </button>
 
@@ -535,8 +535,8 @@ export default function AdminCampanhasPage() {
                         disabled={!isActive}
                         className={`w-full py-2 px-2 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1 cursor-pointer ${
                           isActive
-                            ? "bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200"
-                            : "bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200"
+                            ? "bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60"
+                            : "bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-500 cursor-not-allowed border border-slate-200 dark:border-slate-800"
                         }`}
                       >
                         <PowerOff className="w-3.5 h-3.5" />
@@ -546,10 +546,10 @@ export default function AdminCampanhasPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteCampaign(camp)}
-                        className="w-full py-2 px-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                        className="w-full py-2 px-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1 cursor-pointer"
                         title="Excluir campanha e bilhetes vinculados"
                       >
-                        <Trash2 className="w-3.5 h-3.5 text-rose-600" />
+                        <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
                         <span>Excluir</span>
                       </button>
                     </div>
@@ -571,18 +571,18 @@ export default function AdminCampanhasPage() {
             <div className="relative bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col">
               {/* Header do Modal */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-[#10B981]/20 text-[#10B981] flex items-center justify-center">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-black text-slate-900 dark:text-white">
                     {selectedCampaign ? "Editar Rifa & Prêmios" : "Cadastrar Nova Rifa"}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer"
+                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-lg cursor-pointer transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -591,7 +591,7 @@ export default function AdminCampanhasPage() {
               {/* Formulário em 2 Colunas */}
               <form onSubmit={handleSave} className="overflow-y-auto p-6 flex-1 space-y-6">
                 {errorMsg && (
-                  <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold rounded-xl flex items-center gap-2">
+                  <div className="p-3.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 text-xs font-semibold rounded-xl flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
@@ -601,11 +601,11 @@ export default function AdminCampanhasPage() {
                   {/* Coluna Esquerda: Upload de Imagens */}
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Foto Principal do Prêmio
                       </label>
 
-                      <div className="relative aspect-video w-full rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 overflow-hidden flex flex-col items-center justify-center group">
+                      <div className="relative aspect-video w-full rounded-2xl bg-slate-100 dark:bg-slate-900/90 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-[#10B981] dark:hover:border-[#10B981] overflow-hidden flex flex-col items-center justify-center group transition-colors">
                         {coverImageUrl ? (
                           <>
                             <img
@@ -626,13 +626,15 @@ export default function AdminCampanhasPage() {
                         ) : (
                           <div
                             onClick={() => coverInputRef.current?.click()}
-                            className="cursor-pointer text-center p-4 space-y-1.5"
+                            className="cursor-pointer text-center p-6 space-y-2 w-full h-full flex flex-col items-center justify-center"
                           >
-                            <UploadCloud className="w-8 h-8 text-slate-400 mx-auto" />
-                            <p className="text-xs font-bold text-slate-700">
+                            <div className="w-12 h-12 rounded-2xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-300">
+                              <UploadCloud className="w-6 h-6" />
+                            </div>
+                            <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
                               Clique para fazer upload da foto
                             </p>
-                            <p className="text-[11px] text-slate-400">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
                               Formatos aceitos: JPG, PNG ou WEBP
                             </p>
                           </div>
@@ -655,9 +657,9 @@ export default function AdminCampanhasPage() {
                     </div>
 
                     {/* Galeria de Fotos Extras */}
-                    <div className="pt-2 border-t border-slate-100">
+                    <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
                       <div className="flex items-center justify-between mb-2">
-                        <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                           Galeria de Fotos Extras
                         </label>
                         <button
@@ -680,7 +682,7 @@ export default function AdminCampanhasPage() {
                       />
 
                       {galleryImages.length === 0 ? (
-                        <p className="text-[11px] text-slate-400 italic">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
                           Nenhuma foto adicional cadastrada.
                         </p>
                       ) : (
@@ -688,7 +690,7 @@ export default function AdminCampanhasPage() {
                           {galleryImages.map((img, i) => (
                             <div
                               key={i}
-                              className="relative aspect-square rounded-xl bg-slate-100 overflow-hidden border border-slate-200 group"
+                              className="relative aspect-square rounded-xl bg-slate-100 dark:bg-slate-900 overflow-hidden border border-slate-200 dark:border-slate-700 group"
                             >
                               <img
                                 src={img}
@@ -698,7 +700,7 @@ export default function AdminCampanhasPage() {
                               <button
                                 type="button"
                                 onClick={() => removeGalleryImage(i)}
-                                className="absolute top-1 right-1 p-1 bg-rose-600 text-white rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
+                                className="absolute top-1 right-1 p-1 bg-rose-600 text-white rounded-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
@@ -712,7 +714,7 @@ export default function AdminCampanhasPage() {
                   {/* Coluna Direita: Dados e Pacotes Promocionais */}
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                         Título da Campanha
                       </label>
                       <input
@@ -721,26 +723,26 @@ export default function AdminCampanhasPage() {
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="Ex: CAMINHÃO FORD F4000 CUSTOMIZADO"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                         Regras do Sorteio / Detalhes
                       </label>
                       <textarea
-                        rows={2}
+                        rows={3}
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         placeholder="Regras oficiais do sorteio pela Loteria Federal..."
-                        className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                           Prêmio Estimado (R$)
                         </label>
                         <input
@@ -749,13 +751,13 @@ export default function AdminCampanhasPage() {
                           required
                           value={prizeValue}
                           onChange={(e) => setPrizeValue(e.target.value)}
-                          placeholder="500000"
-                          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                          placeholder="350000"
+                          className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                           Preço da Cota (R$)
                         </label>
                         <input
@@ -765,13 +767,13 @@ export default function AdminCampanhasPage() {
                           value={ticketPrice}
                           onChange={(e) => setTicketPrice(e.target.value)}
                           placeholder="0.06"
-                          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                          className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                         Total de Bilhetes da Rifa (Padrão 10.000 cotas: 0000 a 9999)
                       </label>
                       <input
@@ -780,14 +782,14 @@ export default function AdminCampanhasPage() {
                         value={totalTickets}
                         onChange={(e) => setTotalTickets(e.target.value)}
                         placeholder="10000"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                       />
                     </div>
 
                     {/* Pacotes Promocionais Configuráveis */}
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                    <div className="p-4 bg-slate-50 dark:bg-slate-900/90 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                        <label className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                           Pacotes Promocionais na Página de Compra
                         </label>
                       </div>
@@ -796,13 +798,13 @@ export default function AdminCampanhasPage() {
                         {promoPackages.map((pkg) => (
                           <span
                             key={pkg}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 text-slate-800 text-xs font-black rounded-lg shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white text-xs font-black rounded-lg shadow-2xs"
                           >
                             <span>+{pkg}</span>
                             <button
                               type="button"
                               onClick={() => handleRemovePackage(pkg)}
-                              className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                              className="text-slate-400 hover:text-rose-500 cursor-pointer"
                               title="Remover pacote"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -817,17 +819,17 @@ export default function AdminCampanhasPage() {
                           value={newPackageInput}
                           onChange={(e) => setNewPackageInput(e.target.value)}
                           placeholder="Ex: 500"
-                          className="w-28 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                          className="w-28 px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                         />
                         <button
                           type="button"
                           onClick={handleAddPackage}
-                          className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                          className="px-3.5 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
                         >
                           + Adicionar Pacote
                         </button>
                       </div>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
                         Estes botões aparecerão como atalhos para os compradores adicionarem cotas rapidamente no carrinho.
                       </p>
                     </div>

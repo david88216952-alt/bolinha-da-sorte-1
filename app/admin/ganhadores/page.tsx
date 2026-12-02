@@ -221,7 +221,7 @@ export default function AdminGanhadoresPage() {
         {/* Topo do Módulo */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
           <div>
-            <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               Sorteios Oficiais & Homologação de Ganhadores
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -232,11 +232,11 @@ export default function AdminGanhadoresPage() {
 
         {/* Formulário de Homologação em Card Branco */}
         <section className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800">
-          <div className="flex items-center gap-2 pb-4 border-b border-slate-100 mb-6">
+          <div className="flex items-center gap-2 pb-4 border-b border-slate-100 dark:border-slate-800 mb-6">
             <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <Trophy className="w-4 h-4" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Homologar Novo Ganhador
             </h3>
           </div>
@@ -259,13 +259,13 @@ export default function AdminGanhadoresPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Campanha */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Campanha Sorteada
                 </label>
                 <select
                   value={selectedCampaignId}
                   onChange={(e) => setSelectedCampaignId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                 >
                   {campaigns.map((camp) => (
                     <option key={camp.id} value={camp.id}>
@@ -277,7 +277,7 @@ export default function AdminGanhadoresPage() {
 
               {/* Número do Bilhete */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Número do Bilhete Premiado
                 </label>
                 <input
@@ -286,13 +286,13 @@ export default function AdminGanhadoresPage() {
                   placeholder="Ex: 0030627"
                   value={winningTicketNumber}
                   onChange={(e) => setWinningTicketNumber(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                 />
               </div>
 
               {/* Data do Sorteio */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Data da Premiação
                 </label>
                 <input
@@ -300,7 +300,7 @@ export default function AdminGanhadoresPage() {
                   required
                   value={awardedAt}
                   onChange={(e) => setAwardedAt(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#10B981]"
                 />
               </div>
             </div>
@@ -309,7 +309,7 @@ export default function AdminGanhadoresPage() {
             {winningTicketNumber.trim() && (
               <div className="rounded-xl transition-all">
                 {isSearchingTicket ? (
-                  <div className="flex items-center gap-2 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 font-semibold">
+                  <div className="flex items-center gap-2 p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-500 font-semibold">
                     <Loader2 className="w-4 h-4 animate-spin text-[#10B981]" />
                     <span>Buscando dados do comprador do bilhete {winningTicketNumber}...</span>
                   </div>
@@ -332,7 +332,7 @@ export default function AdminGanhadoresPage() {
                         <span className="text-slate-500 block text-[10px] uppercase font-bold">
                           Nome do Ganhador
                         </span>
-                        <strong className="text-slate-900 text-sm">
+                        <strong className="text-slate-900 dark:text-white text-sm">
                           {ticketLookupResult.buyer?.fullName}
                         </strong>
                       </div>
@@ -340,7 +340,7 @@ export default function AdminGanhadoresPage() {
                         <span className="text-slate-500 block text-[10px] uppercase font-bold">
                           Telefone / WhatsApp
                         </span>
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-slate-800 dark:text-slate-100">
                           {ticketLookupResult.buyer?.phone}
                         </span>
                       </div>
@@ -348,7 +348,7 @@ export default function AdminGanhadoresPage() {
                         <span className="text-slate-500 block text-[10px] uppercase font-bold">
                           Pedido Vinculado
                         </span>
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-slate-800 dark:text-slate-100">
                           #{ticketLookupResult.order?.id?.slice(0, 8)} • {ticketLookupResult.order?.quantity} cotas
                         </span>
                       </div>
@@ -377,10 +377,10 @@ export default function AdminGanhadoresPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl flex items-center gap-3">
+                  <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex items-center gap-3">
                     <AlertCircle className="w-5 h-5 text-slate-400 shrink-0" />
                     <div>
-                      <p className="text-xs font-bold text-slate-700">
+                      <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
                         Bilhete não localizado para esta campanha
                       </p>
                       <p className="text-[11px] text-slate-500">
@@ -394,7 +394,7 @@ export default function AdminGanhadoresPage() {
 
             {/* Foto do Ganhador */}
             <div className="pt-2">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                 Foto do Ganhador (Opcional)
               </label>
 
@@ -411,9 +411,9 @@ export default function AdminGanhadoresPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingPhoto}
-                  className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl border border-slate-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
-                  <UploadCloud className="w-4 h-4 text-slate-600" />
+                  <UploadCloud className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                   <span>{uploadingPhoto ? "Enviando..." : "Selecionar Foto"}</span>
                 </button>
 
@@ -422,7 +422,7 @@ export default function AdminGanhadoresPage() {
                     <img
                       src={winnerPhotoUrl}
                       alt="Ganhador"
-                      className="w-9 h-9 rounded-xl object-cover border border-slate-200"
+                      className="w-9 h-9 rounded-xl object-cover border border-slate-200 dark:border-slate-800"
                     />
                     <button
                       type="button"
@@ -436,7 +436,7 @@ export default function AdminGanhadoresPage() {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs text-slate-500">
                 {!winningTicketNumber.trim() ? (
                   <span>Digite o número do bilhete para validar o comprador antes de homologar.</span>
@@ -469,7 +469,7 @@ export default function AdminGanhadoresPage() {
         {/* Tabela de Ganhadores em Card Branco */}
         <section className="bg-white dark:bg-[#111827] p-6 rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Histórico Oficial de Ganhadores
             </h3>
             <span className="text-xs text-slate-500 font-semibold">
@@ -498,13 +498,13 @@ export default function AdminGanhadoresPage() {
                   </tr>
                 ) : (
                   winners.map((w: any) => (
-                    <tr key={w.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
-                      <td className="py-3.5 px-3 font-bold text-slate-900 flex items-center gap-2.5">
+                    <tr key={w.id} className="hover:bg-slate-50/80 dark:bg-slate-900 dark:hover:bg-slate-800/50 transition-colors">
+                      <td className="py-3.5 px-3 font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
                         {w.winnerPhotoUrl ? (
                           <img
                             src={w.winnerPhotoUrl}
                             alt={w.winnerName}
-                            className="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200"
+                            className="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-800"
                           />
                         ) : (
                           <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
@@ -513,7 +513,7 @@ export default function AdminGanhadoresPage() {
                         )}
                         <span className="truncate max-w-[160px]">{w.winnerName}</span>
                       </td>
-                      <td className="py-3.5 px-3 text-slate-600 max-w-[200px] truncate" title={w.campaignTitle}>
+                      <td className="py-3.5 px-3 text-slate-600 dark:text-slate-300 max-w-[200px] truncate" title={w.campaignTitle}>
                         {w.campaignTitle}
                       </td>
                       <td className="py-3.5 px-3 text-center font-black text-[#10B981]">
