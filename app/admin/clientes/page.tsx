@@ -23,6 +23,7 @@ export default function AdminClientesPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"RANKING" | "BASE">("RANKING");
   const [searchTerm, setSearchTerm] = useState("");
+  const [demoNotice, setDemoNotice] = useState<string | null>(null);
 
   const loadClients = async (search = searchTerm) => {
     try {
@@ -54,27 +55,30 @@ export default function AdminClientesPage() {
   const getPositionBadge = (pos: number) => {
     if (pos === 1) {
       return (
-        <span className="w-7 h-7 rounded-full bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center shadow-xs">
-          🥇 1
+        <span className="px-2.5 h-7 rounded-full bg-amber-400 text-amber-950 font-black text-xs inline-flex items-center justify-center gap-1 shadow-xs">
+          <span>🥇</span>
+          <span>1º</span>
         </span>
       );
     }
     if (pos === 2) {
       return (
-        <span className="w-7 h-7 rounded-full bg-slate-300 text-slate-800 dark:text-slate-100 font-black text-xs flex items-center justify-center shadow-xs">
-          🥈 2
+        <span className="px-2.5 h-7 rounded-full bg-slate-300 dark:bg-slate-600 text-slate-900 dark:text-white font-black text-xs inline-flex items-center justify-center gap-1 shadow-xs">
+          <span>🥈</span>
+          <span>2º</span>
         </span>
       );
     }
     if (pos === 3) {
       return (
-        <span className="w-7 h-7 rounded-full bg-amber-700 text-amber-100 font-black text-xs flex items-center justify-center shadow-xs">
-          🥉 3
+        <span className="px-2.5 h-7 rounded-full bg-amber-700 text-amber-100 font-black text-xs inline-flex items-center justify-center gap-1 shadow-xs">
+          <span>🥉</span>
+          <span>3º</span>
         </span>
       );
     }
     return (
-      <span className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center">
+      <span className="w-8 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs inline-flex items-center justify-center">
         {pos}º
       </span>
     );
@@ -202,6 +206,20 @@ export default function AdminClientesPage() {
           )}
         </div>
 
+        {/* Aviso de Modo Demonstração (ao clicar no WhatsApp fictício) */}
+        {demoNotice && (
+          <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs font-semibold flex items-center justify-between gap-3">
+            <span>{demoNotice}</span>
+            <button
+              type="button"
+              onClick={() => setDemoNotice(null)}
+              className="p-1 rounded-lg hover:bg-amber-200/50 dark:hover:bg-amber-900/50 cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
         {/* Conteúdo da Aba 1: Ranking dos Top Compradores */}
         {activeTab === "RANKING" && (
           <section className="bg-white dark:bg-[#111827] rounded-2xl shadow-2xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
@@ -210,11 +228,11 @@ export default function AdminClientesPage() {
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Top Compradores da Plataforma
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Ranqueados rigorosamente pela quantidade total de cotas adquiridas e pagas
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Ranqueados rigorosamente pela quantidade total de cotas adquiridas e pagas (números fictícios de demonstração)
                 </p>
               </div>
-              <span className="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-lg border border-amber-200 flex items-center gap-1.5">
+              <span className="px-3 py-1 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-lg border border-amber-200 dark:border-amber-800/60 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Top Clientes VIP</span>
               </span>
@@ -249,7 +267,7 @@ export default function AdminClientesPage() {
                     </tr>
                   ) : (
                     ranking.map((buyer: any) => (
-                      <tr key={buyer.userId} className="hover:bg-slate-50/80 dark:bg-slate-900 dark:hover:bg-slate-800/50 transition-colors">
+                      <tr key={buyer.userId} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
                         <td className="py-3.5 px-4 text-center">
                           <div className="flex justify-center">
                             {getPositionBadge(buyer.position)}
@@ -262,10 +280,15 @@ export default function AdminClientesPage() {
 
                         <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
                           {buyer.phone}
+                          {buyer.isDemoPhone && (
+                            <span className="ml-2 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-sans font-bold uppercase">
+                              Demo
+                            </span>
+                          )}
                         </td>
 
                         <td className="py-3.5 px-4 text-center">
-                          <span className="inline-block px-2.5 py-1 bg-emerald-50 text-[#10B981] rounded-lg font-black text-xs">
+                          <span className="inline-block px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-700 dark:text-[#10B981] rounded-lg font-black text-xs">
                             {Number(buyer.totalTickets).toLocaleString("pt-BR")} cotas
                           </span>
                         </td>
@@ -293,7 +316,18 @@ export default function AdminClientesPage() {
                               <span>WhatsApp</span>
                             </a>
                           ) : (
-                            <span className="text-slate-400 text-[11px]">—</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDemoNotice(
+                                  `Modo Demonstração: ${buyer.fullName} usa um número fictício (${buyer.rawPhone || "(00) 00000-0000"}) apenas para demonstração.`
+                                )
+                              }
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366]/85 hover:bg-[#25D366] text-white rounded-lg font-bold text-[11px] shadow-2xs transition-colors cursor-pointer"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                              <span>WhatsApp (Demo)</span>
+                            </button>
                           )}
                         </td>
                       </tr>
@@ -337,7 +371,7 @@ export default function AdminClientesPage() {
                     </tr>
                   ) : (
                     clients.map((c: any) => (
-                      <tr key={c.id} className="hover:bg-slate-50/80 dark:bg-slate-900 dark:hover:bg-slate-800/50 transition-colors">
+                      <tr key={c.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
                           {c.fullName}
                           {c.role === "ADMIN" && (
@@ -348,7 +382,14 @@ export default function AdminClientesPage() {
                         </td>
 
                         <td className="py-3.5 px-4">
-                          <p className="text-slate-800 dark:text-slate-100 font-mono text-[11px]">{c.phone}</p>
+                          <p className="text-slate-800 dark:text-slate-100 font-mono text-[11px]">
+                            {c.phone}
+                            {c.isDemoPhone && (
+                              <span className="ml-2 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-sans font-bold uppercase">
+                                Demo
+                              </span>
+                            )}
+                          </p>
                           <p className="text-slate-400 text-[10px]">{c.email}</p>
                         </td>
 
@@ -383,7 +424,18 @@ export default function AdminClientesPage() {
                               <span>WhatsApp</span>
                             </a>
                           ) : (
-                            <span className="text-slate-400 text-[11px]">—</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDemoNotice(
+                                  `Modo Demonstração: ${c.fullName} usa um número fictício (${c.rawPhone || "(00) 00000-0000"}) apenas para demonstração.`
+                                )
+                              }
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366]/85 hover:bg-[#25D366] text-white rounded-lg font-bold text-[11px] shadow-2xs transition-colors cursor-pointer"
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                              <span>WhatsApp (Demo)</span>
+                            </button>
                           )}
                         </td>
                       </tr>

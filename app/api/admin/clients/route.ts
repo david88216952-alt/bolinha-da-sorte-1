@@ -51,11 +51,13 @@ export async function GET(request: Request) {
     const ranking = topBuyerGroups.map((g, index) => {
       const u = userMap.get(g.userId);
       const cleanPhone = (u?.phone || "").replace(/\D/g, "");
-      const whatsappUrl = cleanPhone
-        ? `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(
-            `Olá ${u?.fullName || "Cliente"}, aqui é da equipe Bolinha da Sorte!`
-          )}`
-        : null;
+      const isDemoPhone = !cleanPhone || cleanPhone.startsWith("00");
+      const whatsappUrl =
+        !isDemoPhone && cleanPhone
+          ? `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(
+              `Olá ${u?.fullName || "Cliente"}, aqui é da equipe Bolinha da Sorte!`
+            )}`
+          : null;
 
       return {
         position: index + 1,
@@ -63,6 +65,7 @@ export async function GET(request: Request) {
         fullName: u?.fullName || "Comprador Registrado",
         phone: u ? maskPhone(u.phone) : "",
         rawPhone: u?.phone || "",
+        isDemoPhone,
         email: u?.email || "",
         whatsappUrl,
         totalTickets: g._sum.quantity || 0,
@@ -109,15 +112,18 @@ export async function GET(request: Request) {
       const totalTicketsBought = c.orders.reduce((acc, o) => acc + o.quantity, 0);
       const totalAmountSpent = c.orders.reduce((acc, o) => acc + o.totalAmount, 0);
       const cleanPhone = (c.phone || "").replace(/\D/g, "");
-      const whatsappUrl = cleanPhone
-        ? `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(
-            `Olá ${c.fullName}, tudo bem? Aqui é da equipe Bolinha da Sorte!`
-          )}`
-        : null;
+      const isDemoPhone = !cleanPhone || cleanPhone.startsWith("00");
+      const whatsappUrl =
+        !isDemoPhone && cleanPhone
+          ? `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(
+              `Olá ${c.fullName}, tudo bem? Aqui é da equipe Bolinha da Sorte!`
+            )}`
+          : null;
 
       return {
         id: c.id,
         fullName: c.fullName,
+        isDemoPhone,
         phone: maskPhone(c.phone),
         rawPhone: c.phone,
         email: c.email,
