@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -28,13 +28,6 @@ import {
 import AuthModal from "@/components/AuthModal";
 import PixModal from "@/components/PixModal";
 import { WhatsAppIcon, InstagramIcon, FacebookIcon } from "@/components/SocialIcons";
-import {
-  generatePixCopyPaste,
-  OFFICIAL_PIX_KEY,
-  OFFICIAL_PIX_KEY_DISPLAY,
-  OFFICIAL_PIX_MERCHANT_NAME,
-  OFFICIAL_PIX_MERCHANT_CITY,
-} from "@/lib/pix-emv";
 
 export default function CampaignPage() {
   const params = useParams();
@@ -46,16 +39,6 @@ export default function CampaignPage() {
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState<string>("");
   const [quantity, setQuantity] = useState<number>(100);
-
-  // Configuração oficial do Pix Copia e Cola
-  const [pixConfig, setPixConfig] = useState({
-    receiverKey: OFFICIAL_PIX_KEY,
-    receiverKeyDisplay: OFFICIAL_PIX_KEY_DISPLAY,
-    merchantName: "BOLINHA DA SORTE OFICIAL",
-    merchantCity: OFFICIAL_PIX_MERCHANT_CITY,
-  });
-  const [copiedPixKey, setCopiedPixKey] = useState(false);
-  const [copiedPixCode, setCopiedPixCode] = useState(false);
 
   // Modais
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -114,51 +97,8 @@ export default function CampaignPage() {
     }
   }, [campaignId]);
 
-  useEffect(() => {
-    fetch("/api/pix-config", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.receiverKey) {
-          setPixConfig({
-            receiverKey: data.receiverKey,
-            receiverKeyDisplay: data.receiverKeyDisplay || data.receiverKey,
-            merchantName: data.merchantName || OFFICIAL_PIX_MERCHANT_NAME,
-            merchantCity: data.merchantCity || OFFICIAL_PIX_MERCHANT_CITY,
-          });
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   const ticketPrice = campaign?.ticketPrice || 0.06;
   const totalAmount = parseFloat((quantity * ticketPrice).toFixed(2));
-
-  const pixCopyPasteCode = useMemo(() => {
-    const safeTxId = (campaign?.id || "BOLINHA").replace(/[^a-zA-Z0-9]/g, "").slice(0, 20) || "BOLINHA";
-    return generatePixCopyPaste(
-      totalAmount,
-      safeTxId,
-      pixConfig.receiverKey,
-      pixConfig.merchantName,
-      pixConfig.merchantCity
-    );
-  }, [totalAmount, campaign?.id, pixConfig]);
-
-  const handleCopyPixKey = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(pixConfig.receiverKeyDisplay);
-      setCopiedPixKey(true);
-      setTimeout(() => setCopiedPixKey(false), 3000);
-    }
-  };
-
-  const handleCopyPixCode = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(pixCopyPasteCode);
-      setCopiedPixCode(true);
-      setTimeout(() => setCopiedPixCode(false), 3000);
-    }
-  };
 
   if (loading) {
     return (
@@ -922,101 +862,63 @@ export default function CampaignPage() {
                 </div>
               </div>
 
-              {/* Pagamento via Pix Copia e Cola */}
-              <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+              {/* Exemplo ilustrativo de Pagamento via Pix Copia e Cola */}
+              <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/40 rounded-2xl border border-dashed border-emerald-300 dark:border-emerald-800/70 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs font-black text-emerald-950 dark:text-emerald-300 uppercase tracking-wider">
                     <Zap className="w-3.5 h-3.5 text-[#0E7A3E] dark:text-[#10B981] shrink-0" />
                     <span>Pagamento Pix Copia e Cola</span>
                   </div>
-                  <span className="text-[10px] bg-emerald-200/80 dark:bg-emerald-800/80 text-emerald-900 dark:text-emerald-100 px-2 py-0.5 rounded-full font-extrabold shrink-0">
-                    Copia e Cola
+                  <span className="text-[10px] bg-amber-200/90 dark:bg-amber-900/60 text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-700/60 px-2 py-0.5 rounded-full font-extrabold shrink-0">
+                    Exemplo
                   </span>
                 </div>
 
-                {/* Chave Pix Oficial */}
-                <div className="p-3 bg-white dark:bg-neutral-900/90 rounded-xl border border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-2">
+                {/* Chave Pix (Exemplo) */}
+                <div className="p-3 bg-white/80 dark:bg-neutral-900/75 rounded-xl border border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-2 opacity-90">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-[#0E7A3E] dark:text-[#10B981] flex items-center justify-center shrink-0">
                       <Key className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 block">
-                        Chave Pix
+                        Chave Pix (Exemplo)
                       </span>
-                      <div className="font-mono font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
-                        {pixConfig.receiverKeyDisplay}
+                      <div className="font-mono font-black text-xs sm:text-sm text-slate-700 dark:text-neutral-300 truncate">
+                        (00) 00000-0000
                       </div>
                       <span className="text-[10px] font-semibold text-[#0E7A3E] dark:text-emerald-400 truncate block">
-                        {pixConfig.merchantName}
+                        BOLINHA DA SORTE OFICIAL
                       </span>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyPixKey}
-                    className={`px-3 py-2 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer active:scale-95 border ${
-                      copiedPixKey
-                        ? "bg-[#0E7A3E] dark:bg-[#10B981] text-white border-transparent"
-                        : "bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-slate-800 dark:text-neutral-100 border-slate-200 dark:border-neutral-700"
-                    }`}
-                  >
-                    {copiedPixKey ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        <span>Copiada!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copiar Chave</span>
-                      </>
-                    )}
-                  </button>
+                  <span className="px-3 py-2 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shrink-0 bg-slate-100 dark:bg-neutral-800 text-slate-400 dark:text-neutral-500 border border-slate-200 dark:border-neutral-700 select-none">
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copiar Chave</span>
+                  </span>
                 </div>
 
-                {/* Código Pix Copia e Cola */}
-                <div className="space-y-2">
+                {/* Código Pix Copia e Cola (Exemplo) */}
+                <div className="space-y-2 opacity-90">
                   <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-neutral-400 block">
-                    Código Pix Copia e Cola (R$ {totalAmount.toFixed(2).replace(".", ",")})
+                    Código Pix Copia e Cola — Exemplo (R$ {totalAmount.toFixed(2).replace(".", ",")})
                   </label>
-                  <input
-                    type="text"
-                    readOnly
-                    value={pixCopyPasteCode}
-                    onFocus={(e) => e.target.select()}
-                    aria-label="Código Pix Copia e Cola"
-                    className="w-full px-3 py-2 bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-800 rounded-xl font-mono text-[11px] font-semibold text-slate-800 dark:text-emerald-200 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleCopyPixCode}
-                    className={`w-full py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98] border ${
-                      copiedPixCode
-                        ? "bg-emerald-700 text-white border-emerald-600"
-                        : "bg-white hover:bg-emerald-50 dark:bg-neutral-900 dark:hover:bg-emerald-950/60 text-[#0E7A3E] dark:text-[#10B981] border-emerald-300 dark:border-emerald-700/80"
-                    }`}
-                  >
-                    {copiedPixCode ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        <span>Código Pix Copia e Cola Copiado!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" />
-                        <span>Copiar Pix Copia e Cola</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="w-full px-3 py-2 bg-white/80 dark:bg-neutral-900/75 border border-slate-200 dark:border-neutral-800 rounded-xl font-mono text-[11px] font-semibold text-slate-400 dark:text-neutral-500 truncate select-none">
+                    00020101021126360014br.gov.bcb.pix...EXEMPLO
+                  </div>
+                  <div className="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 bg-slate-100 dark:bg-neutral-900/70 text-slate-400 dark:text-neutral-500 border border-slate-200 dark:border-neutral-800 select-none">
+                    <Copy className="w-4 h-4" />
+                    <span>Copiar Pix Copia e Cola</span>
+                  </div>
                 </div>
 
                 <p className="text-[10px] text-slate-600 dark:text-neutral-400 leading-tight">
-                  Copie a chave Pix ou o código Copia e Cola acima, cole no app do seu banco para pagar{" "}
+                  <strong className="text-slate-800 dark:text-neutral-200">Modelo ilustrativo:</strong> clique em{" "}
+                  <strong className="text-[#0E7A3E] dark:text-[#10B981]">Participar do Sorteio</strong> abaixo para gerar a chave Pix e o código Copia e Cola oficial de{" "}
                   <strong className="text-slate-900 dark:text-white">
                     R$ {totalAmount.toFixed(2).replace(".", ",")}
                   </strong>{" "}
-                  e clique em Participar do Sorteio para registrar seu pedido.
+                  do seu pedido.
                 </p>
               </div>
 
