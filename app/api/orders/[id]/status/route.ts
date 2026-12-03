@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getSessionUser } from "@/lib/auth";
 import { checkGatewayPaymentStatus, processPaidOrder } from "@/lib/pix-gateway";
 
 export const dynamic = "force-dynamic";
@@ -98,45 +97,6 @@ export async function POST(
   request: Request,
   props: { params: Promise<{ id: string }> }
 ) {
-  try {
-    const hasGatewayToken = Boolean((process.env.PIX_ACCESS_TOKEN || "").trim());
-
-    // Se houver gateway real configurado, consulta estritamente o banco (sem auto-aprovação)
-    if (hasGatewayToken) {
-      return GET(request, props);
-    }
-
-    // Em modo demonstração (Pix Copia e Cola sem gateway externo), permite confirmar o pedido do próprio comprador
-    const { id } = await props.params;
-    const sessionUser = await getSessionUser();
-
-    const existingOrder = await prisma.order.findUnique({
-      where: { id },
-      select: { id: true, userId: true, paymentStatus: true, externalPaymentId: true },
-    });
-
-    if (!existingOrder) {
-      return NextResponse.json(
-        { error: "Pedido não encontrado." },
-        { status: 404 }
-      );
-    }
-
-    if (
-      existingOrder.paymentStatus === "PENDING" &&
-      existingOrder.externalPaymentId?.startsWith("PIX-") &&
-      sessionUser &&
-      (sessionUser.id === existingOrder.userId || sessionUser.role === "ADMIN")
-    ) {
-      await processPaidOrder(existingOrder.id, existingOrder.externalPaymentId);
-    }
-
-    return GET(request, props);
-  } catch (error) {
-    console.error("Order status POST confirmation error:", error);
-    return NextResponse.json(
-      { error: "Erro ao confirmar pagamento do pedido." },
-      { status: 500 }
-    );
-  }
+  // Redireciona estritamente para GET: o pedido só vira PAID após confirmação real do pagamento (gateway/webhook ou aprovação do admin)
+  return GET(request, props);
 }

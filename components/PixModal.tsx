@@ -38,6 +38,7 @@ export default function PixModal({
   const [copied, setCopied] = useState(false);
   const [copiedKey, setCopiedKey] = useState(false);
   const [isPaid, setIsPaid] = useState(false);
+  const [paymentReadyToConfirm, setPaymentReadyToConfirm] = useState(false);
   const [paidDetails, setPaidDetails] = useState<any>(null);
   const [timeLeft, setTimeLeft] = useState(15 * 60); // 15 minutos em segundos
   const [currentPixCopyPaste, setCurrentPixCopyPaste] = useState(order?.pixCopyPaste || "");
@@ -97,6 +98,7 @@ export default function PixModal({
 
     // Reset states
     setIsPaid(alreadyConfirmed);
+    setPaymentReadyToConfirm(alreadyConfirmed);
     setCopied(false);
     setCopiedKey(false);
     setIsVerifying(false);
@@ -106,14 +108,12 @@ export default function PixModal({
 
     let pollInterval: ReturnType<typeof setInterval> | null = null;
 
-    const markConfirmed = (paidOrder: any) => {
+    const markDetectedPaid = (paidOrder: any) => {
       if (cancelled || alreadyConfirmed) return;
       alreadyConfirmed = true;
       if (pollInterval) clearInterval(pollInterval);
-      setIsPaid(true);
       setPaidDetails(paidOrder);
-      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-      if (onPaymentConfirmed) onPaymentConfirmed();
+      setPaymentReadyToConfirm(true);
     };
 
     // Consulta inicial ativa na rota oficial /api/orders/[id]/status
@@ -124,7 +124,7 @@ export default function PixModal({
       .then((res) => res.json())
       .then((data) => {
         if (data.isPaid || data.order?.paymentStatus === "PAID") {
-          markConfirmed(data.order);
+          markDetectedPaid(data.order);
         }
       })
       .catch(() => {});
@@ -145,7 +145,7 @@ export default function PixModal({
               );
             }
             if (data.isPaid || data.order?.paymentStatus === "PAID") {
-              markConfirmed(data.order);
+              markDetectedPaid(data.order);
             }
           }
         } catch {
@@ -202,31 +202,29 @@ export default function PixModal({
     setTimeout(() => setCopiedKey(false), 3000);
   };
 
-  // Verifica / confirma o pagamento do pedido Pix
+  // Confirma a exibição dos bilhetes somente quando o servidor confirmar paymentStatus === "PAID"
   const handleConfirmPayment = async () => {
-    if (isVerifying || isPaid) return;
+    if (isVerifying || isPaid || !paymentReadyToConfirm) return;
     setIsVerifying(true);
     setStatusMessage(null);
 
     try {
       const res = await fetch(`/api/orders/${order.id}/status`, {
-        method: "POST",
         cache: "no-store",
         headers: {
-          "Content-Type": "application/json",
           "Cache-Control": "no-cache, no-store, must-revalidate",
         },
-        body: JSON.stringify({ confirmDemo: true }),
       });
       const data = await res.json();
 
       if (data.isPaid || data.order?.paymentStatus === "PAID") {
         setIsPaid(true);
-        setPaidDetails(data.order || order);
+        setPaidDetails(data.order || paidDetails || order);
         confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         if (onPaymentConfirmed) onPaymentConfirmed();
       } else {
-        setStatusMessage("Pagamento ainda não identificado pelo banco. Se já realizou o Pix, aguarde alguns instantes e tente novamente.");
+        setPaymentReadyToConfirm(false);
+        setStatusMessage("Pagamento ainda não identificado pelo banco.");
       }
     } catch (err) {
       console.error("Erro ao verificar status junto ao banco:", err);
@@ -482,25 +480,27 @@ export default function PixModal({
                   </p>
                 </div>
 
-                {/* 5. BOTÃO SOLICITADO: 'Já fiz o pagamento / Confirmar' */}
-                <button
-                  type="button"
-                  onClick={handleConfirmPayment}
-                  disabled={isVerifying}
-                  className="w-full py-3.5 sm:py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 bg-[#0F172A] hover:bg-[#1E293B] text-white border border-slate-700/80 hover:border-emerald-500/50 shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {isVerifying ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin text-[#10B981]" />
-                      <span>Consultando recebimento no banco...</span>
-                    </>
-                  ) : (
-                    <>
-                      <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
-                      <span>Já fiz o pagamento / Confirmar</span>
-                    </>
-                  )}
-                </button>
+                {/* 5. BOTÃO 'Já fiz o pagamento / Confirmar' — aparece SOMENTE quando o pagamento for realmente confirmado */}
+                {paymentReadyToConfirm && (
+                  <button
+                    type="button"
+                    onClick={handleConfirmPayment}
+                    disabled={isVerifying}
+                    className="w-full py-3.5 sm:py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/60 shadow-lg shadow-emerald-600/30 transition-all active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {isVerifying ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                        <span>Carregando seus bilhetes...</span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-5 h-5 text-white" />
+                        <span>Já fiz o pagamento / Confirmar</span>
+                      </>
+                    )}
+                  </button>
+                )}
 
                 {/* Feedback de Status Bancário */}
                 {statusMessage && (
@@ -513,10 +513,17 @@ export default function PixModal({
 
               {/* 6. Status em Tempo Real + Garantia de Liberação Automática */}
               <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                <div className="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold shadow-2xs">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#10B981] shrink-0" />
-                  <span>Aguardando confirmação bancária em tempo real...</span>
-                </div>
+                {paymentReadyToConfirm ? (
+                  <div className="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-emerald-950/50 border border-emerald-500/60 text-emerald-300 text-xs font-bold shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+                    <span>Pagamento Pix identificado! Clique no botão acima para confirmar e ver seus bilhetes.</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold shadow-2xs">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#10B981] shrink-0" />
+                    <span>Aguardando confirmação real do pagamento Pix...</span>
+                  </div>
+                )}
 
                 <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
