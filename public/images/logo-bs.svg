@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="bs-green" x1="6" y1="6" x2="46" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05865E" />
+      <stop offset="55%" stop-color="#036C4B" />
+      <stop offset="100%" stop-color="#014D35" />
+    </linearGradient>
+    <linearGradient id="bs-gold" x1="54" y1="4" x2="94" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE100" />
+      <stop offset="55%" stop-color="#F7C600" />
+      <stop offset="100%" stop-color="#DCA300" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left half: Emerald Green BS 'B' semicircle with clean transparent cutouts -->
+  <path
+    fill="url(#bs-green)"
+    fill-rule="evenodd"
+    d="
+      M 45.5 4.22
+      L 45.5 36.5
+      L 27.5 45.5
+      L 45.5 54.5
+      L 45.5 95.78
+      A 46 46 0 0 1 45.5 4.22
+      Z
+
+      M 34.5 18.6
+      L 34.5 31.2
+      L 16.5 40.2
+      A 35 35 0 0 1 34.5 18.6
+      Z
+
+      M 15.6 51.2
+      L 34.5 60.5
+      L 34.5 81.4
+      A 35 35 0 0 1 15.6 51.2
+      Z
+    "
+  />
+
+  <!-- Right half: Golden Yellow BS 'S' semicircle -->
+  <path
+    fill="url(#bs-gold)"
+    d="
+      M 54.5 4.22
+      A 46 46 0 0 1 88.2 23.8
+      L 79.4 30.2
+      A 35 35 0 0 0 65.5 18.6
+      L 65.5 38.8
+      L 91.5 29.5
+      A 46 46 0 0 1 54.5 95.78
+      L 54.5 65.5
+      L 65.5 61.5
+      L 65.5 81.4
+      A 35 35 0 0 0 84.3 43.2
+      L 54.5 54.2
+      Z
+    "
+  />
+</svg>

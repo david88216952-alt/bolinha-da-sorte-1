@@ -25,32 +25,32 @@ export default function BrandLogo({
   badgeClassName = "",
   textClassName = "",
 }: BrandLogoProps) {
-  // Configuração de tamanhos do badge escuro arredondado
+  // Configuração de tamanhos do emblema BS sem caixa de fundo
   const sizeConfig = {
     sm: {
-      badge: "w-8 h-8 rounded-lg p-1",
-      image: 22,
+      badge: "w-8 h-8",
+      image: 32,
       title: "text-xs tracking-tight",
       sub: "text-[9px] tracking-widest",
       adminBadge: "text-[9px] px-1 py-0.2",
     },
     md: {
-      badge: "w-10 h-10 rounded-xl p-1.5",
-      image: 28,
+      badge: "w-10 h-10",
+      image: 40,
       title: "text-sm sm:text-base tracking-tight",
       sub: "text-[10px] sm:text-[11px] tracking-widest",
       adminBadge: "text-[10px] px-1.5 py-0.5",
     },
     lg: {
-      badge: "w-12 h-12 rounded-xl p-2",
-      image: 34,
+      badge: "w-12 h-12",
+      image: 48,
       title: "text-base sm:text-lg tracking-tight",
       sub: "text-xs tracking-widest",
       adminBadge: "text-xs px-2 py-0.5",
     },
     xl: {
-      badge: "w-14 h-14 rounded-2xl p-2.5",
-      image: 40,
+      badge: "w-14 h-14",
+      image: 56,
       title: "text-lg sm:text-xl tracking-tight",
       sub: "text-xs tracking-widest",
       adminBadge: "text-xs px-2 py-0.5",
@@ -81,16 +81,16 @@ export default function BrandLogo({
     <div
       className={`inline-flex items-center gap-2.5 select-none transition-transform duration-200 ${className}`}
     >
-      {/* Badge escuro arredondado com emblema BS em alta nitidez */}
+      {/* Emblema BS oficial sem fundo em alta nitidez */}
       <div
-        className={`bg-slate-950 dark:bg-black border border-slate-800 shadow-md flex items-center justify-center shrink-0 ${currentSize.badge} ${badgeClassName}`}
+        className={`flex items-center justify-center shrink-0 ${currentSize.badge} ${badgeClassName}`}
       >
         <Image
           src="/images/logo-bs.png"
           alt="BS — Bolinha da Sorte"
           width={currentSize.image}
           height={currentSize.image}
-          className="w-full h-full object-contain filter drop-shadow"
+          className="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]"
           priority
         />
       </div>
