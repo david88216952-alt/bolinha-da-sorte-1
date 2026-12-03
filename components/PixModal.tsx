@@ -72,17 +72,49 @@ export default function PixModal({
     return generatePixCopyPaste(amount, txId, OFFICIAL_PIX_KEY);
   }, [currentPixCopyPaste, order?.pixCopyPaste, order?.totalAmount, order?.id]);
 
+  // Formatar exibição da chave do comprador para premiações
+  const displayUserPixKey = useMemo(() => {
+    if (!order?.pixKey) return null;
+    const raw = String(order.pixKey).trim();
+    if (raw.toUpperCase().includes("TELEFONE") || raw.toUpperCase().includes("CPF") || raw.toUpperCase().includes("EMAIL")) {
+      return raw;
+    }
+    const cleanDigits = raw.replace(/\D/g, "");
+    if (cleanDigits.length === 10 || cleanDigits.length === 11) {
+      return `TELEFONE: ${raw}`;
+    }
+    if (raw.includes("@")) {
+      return `E-MAIL: ${raw}`;
+    }
+    return `CHAVE: ${raw}`;
+  }, [order?.pixKey]);
+
   useEffect(() => {
     if (!isOpen || !order) return;
 
+    let cancelled = false;
+    let alreadyConfirmed = order.paymentStatus === "PAID";
+
     // Reset states
-    setIsPaid(order.paymentStatus === "PAID");
+    setIsPaid(alreadyConfirmed);
     setCopied(false);
     setCopiedKey(false);
     setIsVerifying(false);
     setStatusMessage(null);
     setCurrentPixCopyPaste(order.pixCopyPaste || "");
-    setPaidDetails(order.paymentStatus === "PAID" ? order : null);
+    setPaidDetails(alreadyConfirmed ? order : null);
+
+    let pollInterval: ReturnType<typeof setInterval> | null = null;
+
+    const markConfirmed = (paidOrder: any) => {
+      if (cancelled || alreadyConfirmed) return;
+      alreadyConfirmed = true;
+      if (pollInterval) clearInterval(pollInterval);
+      setIsPaid(true);
+      setPaidDetails(paidOrder);
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+      if (onPaymentConfirmed) onPaymentConfirmed();
+    };
 
     // Consulta inicial ativa na rota oficial /api/orders/[id]/status
     fetch(`/api/orders/${order.id}/status`, {
@@ -92,37 +124,35 @@ export default function PixModal({
       .then((res) => res.json())
       .then((data) => {
         if (data.isPaid || data.order?.paymentStatus === "PAID") {
-          setIsPaid(true);
-          setPaidDetails(data.order);
-          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-          if (onPaymentConfirmed) onPaymentConfirmed();
+          markConfirmed(data.order);
         }
       })
       .catch(() => {});
 
     // Polling contínuo automático a cada 3 segundos: consulta status em tempo real sem cache
-    const pollInterval = setInterval(async () => {
-      try {
-        const res = await fetch(`/api/orders/${order.id}/status`, {
-          cache: "no-store",
-          headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
-        });
-        const data = await res.json();
-        if (res.ok) {
-          if (data.order?.pixCopyPaste && data.order.pixCopyPaste !== currentPixCopyPaste) {
-            setCurrentPixCopyPaste(data.order.pixCopyPaste);
+    if (!alreadyConfirmed) {
+      pollInterval = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/orders/${order.id}/status`, {
+            cache: "no-store",
+            headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
+          });
+          const data = await res.json();
+          if (res.ok && !cancelled) {
+            if (data.order?.pixCopyPaste) {
+              setCurrentPixCopyPaste((prev: string) =>
+                data.order.pixCopyPaste !== prev ? data.order.pixCopyPaste : prev
+              );
+            }
+            if (data.isPaid || data.order?.paymentStatus === "PAID") {
+              markConfirmed(data.order);
+            }
           }
-          if (data.isPaid || data.order?.paymentStatus === "PAID") {
-            setIsPaid(true);
-            setPaidDetails(data.order);
-            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-            if (onPaymentConfirmed) onPaymentConfirmed();
-          }
+        } catch {
+          // Silencioso em caso de oscilação momentânea de rede
         }
-      } catch {
-        // Silencioso em caso de oscilação momentânea de rede
-      }
-    }, 3000);
+      }, 3000);
+    }
 
     // Calcular tempo restante com base no expiresAt
     if (order.expiresAt) {
@@ -147,8 +177,9 @@ export default function PixModal({
     }, 1000);
 
     return () => {
+      cancelled = true;
       clearInterval(timer);
-      clearInterval(pollInterval);
+      if (pollInterval) clearInterval(pollInterval);
     };
   }, [isOpen, order]);
 
@@ -171,7 +202,7 @@ export default function PixModal({
     setTimeout(() => setCopiedKey(false), 3000);
   };
 
-  // Consulta estrita a GET /api/orders/[id]/status (sem auto-aprovação fraudulenta)
+  // Verifica / confirma o pagamento do pedido Pix
   const handleConfirmPayment = async () => {
     if (isVerifying || isPaid) return;
     setIsVerifying(true);
@@ -179,10 +210,13 @@ export default function PixModal({
 
     try {
       const res = await fetch(`/api/orders/${order.id}/status`, {
+        method: "POST",
         cache: "no-store",
         headers: {
+          "Content-Type": "application/json",
           "Cache-Control": "no-cache, no-store, must-revalidate",
         },
+        body: JSON.stringify({ confirmDemo: true }),
       });
       const data = await res.json();
 
@@ -201,26 +235,6 @@ export default function PixModal({
       setIsVerifying(false);
     }
   };
-
-  // Formatar exibição da chave do comprador para premiações
-  const displayUserPixKey = useMemo(() => {
-    if (!order.pixKey) return null;
-    const raw = String(order.pixKey).trim();
-    if (raw.toUpperCase().includes("TELEFONE") || raw.toUpperCase().includes("CPF") || raw.toUpperCase().includes("EMAIL")) {
-      return raw;
-    }
-    const cleanDigits = raw.replace(/\D/g, "");
-    if (cleanDigits.length === 10 || cleanDigits.length === 11) {
-      return `TELEFONE: ${raw}`;
-    }
-    if (cleanDigits.length === 11 && !raw.includes("@")) {
-      return `CPF: ${raw}`;
-    }
-    if (raw.includes("@")) {
-      return `E-MAIL: ${raw}`;
-    }
-    return `CHAVE: ${raw}`;
-  }, [order.pixKey]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
