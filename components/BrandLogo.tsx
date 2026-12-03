@@ -86,10 +86,11 @@ export default function BrandLogo({
         className={`flex items-center justify-center shrink-0 ${currentSize.badge} ${badgeClassName}`}
       >
         <Image
-          src="/images/logo-bs.png"
+          src="/images/logo-bs-pro.png"
           alt="BS — Bolinha da Sorte"
           width={currentSize.image}
           height={currentSize.image}
+          unoptimized
           className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           priority
         />
