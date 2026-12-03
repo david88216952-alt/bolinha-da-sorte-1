@@ -29,30 +29,30 @@ export default function BrandLogo({
   const sizeConfig = {
     sm: {
       badge: "w-8 h-8",
-      image: 32,
-      title: "text-xs tracking-tight",
-      sub: "text-[9px] tracking-widest",
-      adminBadge: "text-[9px] px-1 py-0.2",
+      image: 34,
+      title: "text-[13px] tracking-[0.04em]",
+      sub: "text-[8.5px] tracking-[0.24em]",
+      adminBadge: "text-[9px] px-1.5 py-0.5",
     },
     md: {
-      badge: "w-10 h-10",
-      image: 40,
-      title: "text-sm sm:text-base tracking-tight",
-      sub: "text-[10px] sm:text-[11px] tracking-widest",
+      badge: "w-10 h-10 sm:w-11 sm:h-11",
+      image: 44,
+      title: "text-[15px] sm:text-[17px] tracking-[0.04em]",
+      sub: "text-[9.5px] sm:text-[10px] tracking-[0.24em]",
       adminBadge: "text-[10px] px-1.5 py-0.5",
     },
     lg: {
-      badge: "w-12 h-12",
-      image: 48,
-      title: "text-base sm:text-lg tracking-tight",
-      sub: "text-xs tracking-widest",
-      adminBadge: "text-xs px-2 py-0.5",
+      badge: "w-12 h-12 sm:w-13 sm:h-13",
+      image: 52,
+      title: "text-lg sm:text-xl tracking-[0.04em]",
+      sub: "text-[10.5px] sm:text-[11px] tracking-[0.24em]",
+      adminBadge: "text-[11px] px-2 py-0.5",
     },
     xl: {
-      badge: "w-14 h-14",
-      image: 56,
-      title: "text-lg sm:text-xl tracking-tight",
-      sub: "text-xs tracking-widest",
+      badge: "w-14 h-14 sm:w-16 sm:h-16",
+      image: 64,
+      title: "text-xl sm:text-2xl tracking-[0.04em]",
+      sub: "text-xs tracking-[0.26em]",
       adminBadge: "text-xs px-2 py-0.5",
     },
   };
@@ -79,7 +79,7 @@ export default function BrandLogo({
 
   const content = (
     <div
-      className={`inline-flex items-center gap-2.5 select-none transition-transform duration-200 ${className}`}
+      className={`inline-flex items-center gap-3 select-none transition-transform duration-200 ${className}`}
     >
       {/* Emblema BS oficial sem fundo em alta nitidez */}
       <div
@@ -90,34 +90,36 @@ export default function BrandLogo({
           alt="BS — Bolinha da Sorte"
           width={currentSize.image}
           height={currentSize.image}
-          className="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]"
+          className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           priority
         />
       </div>
 
-      {/* Tipografia Oficial de Alta Definição */}
+      {/* Tipografia Oficial Executiva */}
       {showText && (
-        <div className={`flex flex-col leading-none ${textClassName}`}>
+        <div className={`flex flex-col justify-center gap-0.5 leading-none ${textClassName}`}>
           <div className="flex items-center gap-1.5">
             <span
-              className={`font-black uppercase tracking-tight ${currentSize.title} ${titleColor}`}
+              className={`font-black uppercase ${currentSize.title} ${titleColor}`}
             >
               BOLINHA
             </span>
             {variant === "admin" && (
               <span
-                className={`font-mono font-bold uppercase rounded bg-emerald-500/20 text-[#10B981] border border-emerald-500/30 ${currentSize.adminBadge}`}
+                className={`font-mono font-bold uppercase rounded-md bg-emerald-500/15 text-[#10B981] border border-emerald-500/30 ${currentSize.adminBadge}`}
               >
                 ADMIN
               </span>
             )}
           </div>
-          <span
-            className={`font-extrabold uppercase tracking-widest ${currentSize.sub} flex items-center gap-1 ${subColor}`}
-          >
-            <span>DA SORTE</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] inline-block animate-pulse"></span>
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="h-[2px] w-3 rounded-full bg-linear-to-r from-[#059669] to-[#EAB308] shrink-0" />
+            <span
+              className={`font-extrabold uppercase ${currentSize.sub} ${subColor}`}
+            >
+              DA SORTE
+            </span>
+          </div>
         </div>
       )}
     </div>

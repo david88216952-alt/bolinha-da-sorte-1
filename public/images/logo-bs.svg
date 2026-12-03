@@ -1,61 +1,194 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <defs>
-    <linearGradient id="bs-green" x1="6" y1="6" x2="46" y2="94" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#05865E" />
-      <stop offset="55%" stop-color="#036C4B" />
-      <stop offset="100%" stop-color="#014D35" />
+    <!-- Metallic Emerald Gradient (Left Half - B) -->
+    <linearGradient id="emerald-main" x1="12" y1="6" x2="46" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14C98B" />
+      <stop offset="28%" stop-color="#079263" />
+      <stop offset="68%" stop-color="#036B49" />
+      <stop offset="100%" stop-color="#014730" />
     </linearGradient>
-    <linearGradient id="bs-gold" x1="54" y1="4" x2="94" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE100" />
-      <stop offset="55%" stop-color="#F7C600" />
-      <stop offset="100%" stop-color="#DCA300" />
+
+    <!-- Emerald Specular Highlight -->
+    <linearGradient id="emerald-shine" x1="8" y1="10" x2="45" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#34D399" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </linearGradient>
+
+    <!-- 24K Luxury Gold Gradient (Right Half - S) -->
+    <linearGradient id="gold-main" x1="54" y1="6" x2="92" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE44D" />
+      <stop offset="28%" stop-color="#FACC15" />
+      <stop offset="65%" stop-color="#E5A900" />
+      <stop offset="100%" stop-color="#B57400" />
+    </linearGradient>
+
+    <!-- Gold Specular Highlight -->
+    <linearGradient id="gold-shine" x1="54" y1="8" x2="90" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.38" />
+      <stop offset="45%" stop-color="#FDE047" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Soft Drop Shadow for depth -->
+    <filter id="logo-depth" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.22" />
+    </filter>
+
+    <!-- Clip paths for specular sheen overlays -->
+    <clipPath id="clip-b">
+      <path
+        clip-rule="evenodd"
+        fill-rule="evenodd"
+        d="
+          M 44 6.4
+          Q 46 6.1 46 8.2
+          L 46 35.6
+          Q 46 37.8 44.1 38.8
+          L 29.8 46
+          L 44.1 53.2
+          Q 46 54.2 46 56.4
+          L 46 91.8
+          Q 46 93.9 44 93.6
+          A 44 44 0 0 1 44 6.4
+          Z
+
+          M 35 20.6
+          L 35 30.8
+          Q 35 32.1 33.8 32.7
+          L 18.4 40.3
+          Q 16.9 41 17.4 39.4
+          A 33 33 0 0 1 33.5 19.6
+          Q 35 19 35 20.6
+          Z
+
+          M 18.4 51.7
+          L 33.8 59.3
+          Q 35 59.9 35 61.2
+          L 35 79.4
+          Q 35 81 33.5 80.4
+          A 33 33 0 0 1 17.4 52.6
+          Q 16.9 51 18.4 51.7
+          Z
+        "
+      />
+    </clipPath>
+
+    <clipPath id="clip-s">
+      <path
+        d="
+          M 56 6.4
+          A 44 44 0 0 1 86.2 24.4
+          Q 87.3 25.9 85.8 27
+          L 79.4 31.6
+          Q 78 32.6 76.9 31.2
+          A 33 33 0 0 0 65 20.4
+          L 65 38.2
+          L 88.6 29.5
+          Q 90.6 28.8 91.4 30.8
+          A 44 44 0 0 1 56 93.6
+          Q 54 93.9 54 91.8
+          L 54 66.2
+          Q 54 64.4 55.7 63.8
+          L 63.3 61
+          Q 65 60.4 65 62.2
+          L 65 79.6
+          A 33 33 0 0 0 82.6 44.2
+          L 56.2 54
+          Q 54 54.8 54 52.5
+          L 54 8.2
+          Q 54 6.1 56 6.4
+          Z
+        "
+      />
+    </clipPath>
   </defs>
 
-  <!-- Left half: Emerald Green BS 'B' semicircle with clean transparent cutouts -->
-  <path
-    fill="url(#bs-green)"
-    fill-rule="evenodd"
-    d="
-      M 45.5 4.22
-      L 45.5 36.5
-      L 27.5 45.5
-      L 45.5 54.5
-      L 45.5 95.78
-      A 46 46 0 0 1 45.5 4.22
-      Z
+  <g filter="url(#logo-depth)">
+    <!-- LEFT HALF: Metallic Emerald B -->
+    <path
+      fill="url(#emerald-main)"
+      stroke="#013D29"
+      stroke-opacity="0.38"
+      stroke-width="0.9"
+      stroke-linejoin="round"
+      fill-rule="evenodd"
+      d="
+        M 44 6.4
+        Q 46 6.1 46 8.2
+        L 46 35.6
+        Q 46 37.8 44.1 38.8
+        L 29.8 46
+        L 44.1 53.2
+        Q 46 54.2 46 56.4
+        L 46 91.8
+        Q 46 93.9 44 93.6
+        A 44 44 0 0 1 44 6.4
+        Z
 
-      M 34.5 18.6
-      L 34.5 31.2
-      L 16.5 40.2
-      A 35 35 0 0 1 34.5 18.6
-      Z
+        M 35 20.6
+        L 35 30.8
+        Q 35 32.1 33.8 32.7
+        L 18.4 40.3
+        Q 16.9 41 17.4 39.4
+        A 33 33 0 0 1 33.5 19.6
+        Q 35 19 35 20.6
+        Z
 
-      M 15.6 51.2
-      L 34.5 60.5
-      L 34.5 81.4
-      A 35 35 0 0 1 15.6 51.2
-      Z
-    "
-  />
+        M 18.4 51.7
+        L 33.8 59.3
+        Q 35 59.9 35 61.2
+        L 35 79.4
+        Q 35 81 33.5 80.4
+        A 33 33 0 0 1 17.4 52.6
+        Q 16.9 51 18.4 51.7
+        Z
+      "
+    />
+    <!-- Specular glossy highlight sweep on Emerald B -->
+    <path
+      clip-path="url(#clip-b)"
+      fill="url(#emerald-shine)"
+      d="M 0 0 L 50 0 L 50 48 Q 25 36 0 58 Z"
+    />
 
-  <!-- Right half: Golden Yellow BS 'S' semicircle -->
-  <path
-    fill="url(#bs-gold)"
-    d="
-      M 54.5 4.22
-      A 46 46 0 0 1 88.2 23.8
-      L 79.4 30.2
-      A 35 35 0 0 0 65.5 18.6
-      L 65.5 38.8
-      L 91.5 29.5
-      A 46 46 0 0 1 54.5 95.78
-      L 54.5 65.5
-      L 65.5 61.5
-      L 65.5 81.4
-      A 35 35 0 0 0 84.3 43.2
-      L 54.5 54.2
-      Z
-    "
-  />
+    <!-- RIGHT HALF: 24K Metallic Gold S -->
+    <path
+      fill="url(#gold-main)"
+      stroke="#9A6700"
+      stroke-opacity="0.42"
+      stroke-width="0.9"
+      stroke-linejoin="round"
+      d="
+        M 56 6.4
+        A 44 44 0 0 1 86.2 24.4
+        Q 87.3 25.9 85.8 27
+        L 79.4 31.6
+        Q 78 32.6 76.9 31.2
+        A 33 33 0 0 0 65 20.4
+        L 65 38.2
+        L 88.6 29.5
+        Q 90.6 28.8 91.4 30.8
+        A 44 44 0 0 1 56 93.6
+        Q 54 93.9 54 91.8
+        L 54 66.2
+        Q 54 64.4 55.7 63.8
+        L 63.3 61
+        Q 65 60.4 65 62.2
+        L 65 79.6
+        A 33 33 0 0 0 82.6 44.2
+        L 56.2 54
+        Q 54 54.8 54 52.5
+        L 54 8.2
+        Q 54 6.1 56 6.4
+        Z
+      "
+    />
+    <!-- Specular glossy highlight sweep on Gold S -->
+    <path
+      clip-path="url(#clip-s)"
+      fill="url(#gold-shine)"
+      d="M 50 0 L 100 0 L 100 50 Q 75 34 50 56 Z"
+    />
+  </g>
 </svg>
