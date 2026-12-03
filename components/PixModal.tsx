@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import Link from "next/link";
-import { QRCodeSVG } from "qrcode.react";
 import {
   generatePixCopyPaste,
   OFFICIAL_PIX_KEY,
@@ -409,41 +408,27 @@ export default function PixModal({
                 </div>
               )}
 
-              {/* 3. QR Code Nítido em Caixa Branca Centralizada */}
-              <div className="flex flex-col items-center justify-center pt-1">
-                <div className="bg-white p-3.5 sm:p-4 rounded-2xl mx-auto w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center shadow-2xl border border-slate-700">
-                  {order.pixQrCode ? (
-                    <img
-                      src={
-                        order.pixQrCode.startsWith("data:")
-                          ? order.pixQrCode
-                          : `data:image/png;base64,${order.pixQrCode}`
-                      }
-                      alt="QR Code Pix Oficial"
-                      className="w-full h-full object-contain"
-                    />
-                  ) : pixCopyPaste ? (
-                    <QRCodeSVG
-                      value={pixCopyPaste}
-                      size={200}
-                      level="M"
-                      includeMargin={true}
-                      className="w-full h-full"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center text-slate-500 text-xs">
-                      <Loader2 className="w-6 h-6 animate-spin mb-2 text-[#10B981]" />
-                      <span>Gerando QR Code...</span>
-                    </div>
-                  )}
+              {/* 3. Código Pix Copia e Cola + Botão Verde Principal */}
+              <div className="space-y-3 pt-1">
+                <div className="p-3.5 bg-slate-900/90 rounded-2xl border border-slate-800 space-y-2 text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      PIX COPIA E COLA
+                    </span>
+                    <span className="text-[11px] font-black text-emerald-400">
+                      R$ {Number(order.totalAmount).toFixed(2).replace(".", ",")}
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    readOnly
+                    value={pixCopyPaste}
+                    onFocus={(e) => e.target.select()}
+                    aria-label="Código Pix Copia e Cola"
+                    className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl font-mono text-xs font-semibold text-emerald-300 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                  />
                 </div>
-                <p className="text-xs text-slate-400 font-medium text-center mt-2.5">
-                  Aponte a câmera do app do seu banco para o QR Code
-                </p>
-              </div>
 
-              {/* 4. Botão Verde Principal: Copiar Código Pix */}
-              <div className="space-y-2.5 pt-1">
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -461,19 +446,19 @@ export default function PixModal({
                   ) : (
                     <>
                       <Copy className="w-5 h-5" />
-                      <span>Copiar Código Pix</span>
+                      <span>Copiar Pix Copia e Cola</span>
                     </>
                   )}
                 </button>
 
-                {/* Bloco 'Como pagar:' (Passo a passo com o valor exato) */}
+                {/* Bloco 'Como pagar:' (Passo a passo apenas Copia e Cola / Chave Pix) */}
                 <div className="p-3.5 sm:p-4 bg-slate-900/80 rounded-2xl border border-slate-800 text-xs text-slate-300 space-y-1.5 text-left">
                   <p className="font-bold text-white text-xs">Como pagar:</p>
                   <p className="text-slate-300">
-                    1. Escaneie o <strong className="text-white">QR Code</strong> ou clique no botão verde <strong className="text-white">Copiar Código Pix</strong>.
+                    1. Clique em <strong className="text-white">Copiar Chave</strong> ou no botão verde <strong className="text-white">Copiar Pix Copia e Cola</strong>.
                   </p>
                   <p className="text-slate-300">
-                    2. Abra o app do seu banco e acesse a opção <strong className="text-white">Pix &gt; Ler QR Code</strong> ou <strong className="text-white">Pix Copia e Cola</strong>.
+                    2. Abra o app do seu banco e acesse a opção <strong className="text-white">Pix &gt; Pix Copia e Cola</strong> (ou pague pela Chave Pix).
                   </p>
                   <p className="text-slate-300">
                     3. Confira o valor de <strong className="text-emerald-400 font-bold">R$ {Number(order.totalAmount).toFixed(2).replace(".", ",")}</strong> e confirme o pagamento.
