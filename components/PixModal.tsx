@@ -43,6 +43,19 @@ export default function PixModal({
   const [currentPixCopyPaste, setCurrentPixCopyPaste] = useState(order?.pixCopyPaste || "");
   const [isVerifying, setIsVerifying] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [officialPixKeyDisplay, setOfficialPixKeyDisplay] = useState(OFFICIAL_PIX_KEY_DISPLAY);
+  const [officialMerchantName, setOfficialMerchantName] = useState("BOLINHA DA SORTE OFICIAL");
+
+  useEffect(() => {
+    if (!isOpen) return;
+    fetch("/api/pix-config", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.receiverKeyDisplay) setOfficialPixKeyDisplay(data.receiverKeyDisplay);
+        if (data?.merchantName) setOfficialMerchantName(data.merchantName);
+      })
+      .catch(() => {});
+  }, [isOpen]);
 
   // Código Pix oficial gerado pelo Mercado Pago ou gerador EMV oficial BACEN
   const pixCopyPaste = useMemo(() => {
@@ -153,7 +166,7 @@ export default function PixModal({
   };
 
   const handleCopyKey = () => {
-    navigator.clipboard.writeText(OFFICIAL_PIX_KEY_DISPLAY);
+    navigator.clipboard.writeText(officialPixKeyDisplay);
     setCopiedKey(true);
     setTimeout(() => setCopiedKey(false), 3000);
   };
@@ -348,10 +361,10 @@ export default function PixModal({
                       CHAVE PIX RECEBEDORA OFICIAL
                     </span>
                     <div className="font-mono font-black text-sm sm:text-base text-white tracking-tight truncate">
-                      {OFFICIAL_PIX_KEY_DISPLAY}
+                      {officialPixKeyDisplay}
                     </div>
                     <p className="text-[11px] font-semibold text-emerald-400 truncate">
-                      Beneficiário: BOLINHA DA SORTE OFICIAL
+                      Beneficiário: {officialMerchantName}
                     </p>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import prisma from "./prisma";
 import QRCode from "qrcode";
 import { getPixConfig } from "./settings";
+import { generatePixData } from "./pix";
 
 export interface CreatePixOptions {
   orderId: string;
@@ -45,8 +46,13 @@ export async function createPixCharge(options: CreatePixOptions): Promise<PixPay
   const webhookUrl = `${appUrl}/api/webhooks/pix`;
 
   if (!accessToken) {
-    throw new Error(
-      "PIX_ACCESS_TOKEN não está configurado no arquivo .env. Configure o seu Access Token de produção do Mercado Pago para gerar a cobrança Pix real."
+    const config = await getPixConfig();
+    return generatePixData(
+      amount,
+      orderId,
+      config.receiverKey,
+      config.merchantName,
+      config.merchantCity
     );
   }
 

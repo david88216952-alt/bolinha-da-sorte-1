@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -16,6 +16,7 @@ import {
   Check,
   Share2,
   Copy,
+  Key,
   Plus,
   Minus,
   AlertCircle,
@@ -27,6 +28,13 @@ import {
 import AuthModal from "@/components/AuthModal";
 import PixModal from "@/components/PixModal";
 import { WhatsAppIcon, InstagramIcon, FacebookIcon } from "@/components/SocialIcons";
+import {
+  generatePixCopyPaste,
+  OFFICIAL_PIX_KEY,
+  OFFICIAL_PIX_KEY_DISPLAY,
+  OFFICIAL_PIX_MERCHANT_NAME,
+  OFFICIAL_PIX_MERCHANT_CITY,
+} from "@/lib/pix-emv";
 
 export default function CampaignPage() {
   const params = useParams();
@@ -39,9 +47,15 @@ export default function CampaignPage() {
   const [selectedImage, setSelectedImage] = useState<string>("");
   const [quantity, setQuantity] = useState<number>(100);
 
-  // Chave Pix do comprador
-  const [pixKeyType, setPixKeyType] = useState<"CPF" | "TELEFONE" | "EMAIL" | "ALEATORIA">("CPF");
-  const [pixKey, setPixKey] = useState("");
+  // Configuração oficial do Pix Copia e Cola
+  const [pixConfig, setPixConfig] = useState({
+    receiverKey: OFFICIAL_PIX_KEY,
+    receiverKeyDisplay: OFFICIAL_PIX_KEY_DISPLAY,
+    merchantName: "BOLINHA DA SORTE OFICIAL",
+    merchantCity: OFFICIAL_PIX_MERCHANT_CITY,
+  });
+  const [copiedPixKey, setCopiedPixKey] = useState(false);
+  const [copiedPixCode, setCopiedPixCode] = useState(false);
 
   // Modais
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -100,6 +114,52 @@ export default function CampaignPage() {
     }
   }, [campaignId]);
 
+  useEffect(() => {
+    fetch("/api/pix-config", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.receiverKey) {
+          setPixConfig({
+            receiverKey: data.receiverKey,
+            receiverKeyDisplay: data.receiverKeyDisplay || data.receiverKey,
+            merchantName: data.merchantName || OFFICIAL_PIX_MERCHANT_NAME,
+            merchantCity: data.merchantCity || OFFICIAL_PIX_MERCHANT_CITY,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const ticketPrice = campaign?.ticketPrice || 0.06;
+  const totalAmount = parseFloat((quantity * ticketPrice).toFixed(2));
+
+  const pixCopyPasteCode = useMemo(() => {
+    const safeTxId = (campaign?.id || "BOLINHA").replace(/[^a-zA-Z0-9]/g, "").slice(0, 20) || "BOLINHA";
+    return generatePixCopyPaste(
+      totalAmount,
+      safeTxId,
+      pixConfig.receiverKey,
+      pixConfig.merchantName,
+      pixConfig.merchantCity
+    );
+  }, [totalAmount, campaign?.id, pixConfig]);
+
+  const handleCopyPixKey = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(pixConfig.receiverKeyDisplay);
+      setCopiedPixKey(true);
+      setTimeout(() => setCopiedPixKey(false), 3000);
+    }
+  };
+
+  const handleCopyPixCode = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(pixCopyPasteCode);
+      setCopiedPixCode(true);
+      setTimeout(() => setCopiedPixCode(false), 3000);
+    }
+  };
+
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16">
@@ -127,18 +187,9 @@ export default function CampaignPage() {
     );
   }
 
-  const ticketPrice = campaign.ticketPrice || 0.06;
-  const totalAmount = parseFloat((quantity * ticketPrice).toFixed(2));
-
   // Handler de compra / checkout
   const handleCheckout = async () => {
     setErrorMsg(null);
-
-    if (!pixKey.trim()) {
-      setErrorMsg("Por favor, informe sua Chave Pix (CPF, telefone, e-mail ou aleatória) antes de gerar o pagamento.");
-      return;
-    }
-
     setCheckoutLoading(true);
 
     try {
@@ -148,7 +199,6 @@ export default function CampaignPage() {
         body: JSON.stringify({
           campaignId: campaign.id,
           quantity,
-          pixKey: `${pixKeyType}: ${pixKey.trim()}`,
         }),
       });
 
@@ -872,62 +922,101 @@ export default function CampaignPage() {
                 </div>
               </div>
 
-              {/* Informação Obrigatória da Chave Pix */}
+              {/* Pagamento via Pix Copia e Cola */}
               <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs font-black text-emerald-950 dark:text-emerald-300 uppercase tracking-wider">
-                    <Zap className="w-3.5 h-3.5 text-[#0E7A3E] dark:text-[#10B981]" />
-                    <span>Sua Chave Pix para Recebimento</span>
+                    <Zap className="w-3.5 h-3.5 text-[#0E7A3E] dark:text-[#10B981] shrink-0" />
+                    <span>Pagamento Pix Copia e Cola</span>
                   </div>
-                  <span className="text-[10px] bg-emerald-200/80 dark:bg-emerald-800/80 text-emerald-900 dark:text-emerald-100 px-2 py-0.5 rounded-full font-extrabold">
-                    Obrigatório
+                  <span className="text-[10px] bg-emerald-200/80 dark:bg-emerald-800/80 text-emerald-900 dark:text-emerald-100 px-2 py-0.5 rounded-full font-extrabold shrink-0">
+                    Copia e Cola
                   </span>
                 </div>
 
-                {/* Seletores de Tipo de Chave */}
-                <div className="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
-                  {(["CPF", "TELEFONE", "EMAIL", "ALEATORIA"] as const).map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setPixKeyType(t)}
-                      className={`py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer truncate ${
-                        pixKeyType === t
-                          ? "bg-[#0E7A3E] dark:bg-[#10B981] text-white shadow-2xs font-extrabold"
-                          : "bg-white dark:bg-neutral-900 text-slate-600 dark:text-neutral-400 hover:bg-slate-100 dark:hover:bg-neutral-800 border border-slate-200 dark:border-neutral-800"
-                      }`}
-                    >
-                      {t === "CPF"
-                        ? "CPF"
-                        : t === "TELEFONE"
-                        ? "Celular"
-                        : t === "EMAIL"
-                        ? "E-mail"
-                        : "Aleatória"}
-                    </button>
-                  ))}
+                {/* Chave Pix Oficial */}
+                <div className="p-3 bg-white dark:bg-neutral-900/90 rounded-xl border border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-[#0E7A3E] dark:text-[#10B981] flex items-center justify-center shrink-0">
+                      <Key className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-neutral-400 block">
+                        Chave Pix
+                      </span>
+                      <div className="font-mono font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">
+                        {pixConfig.receiverKeyDisplay}
+                      </div>
+                      <span className="text-[10px] font-semibold text-[#0E7A3E] dark:text-emerald-400 truncate block">
+                        {pixConfig.merchantName}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyPixKey}
+                    className={`px-3 py-2 rounded-lg text-[11px] font-bold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer active:scale-95 border ${
+                      copiedPixKey
+                        ? "bg-[#0E7A3E] dark:bg-[#10B981] text-white border-transparent"
+                        : "bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-slate-800 dark:text-neutral-100 border-slate-200 dark:border-neutral-700"
+                    }`}
+                  >
+                    {copiedPixKey ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Copiada!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copiar Chave</span>
+                      </>
+                    )}
+                  </button>
                 </div>
 
-                {/* Campo de Texto da Chave Pix */}
-                <input
-                  type="text"
-                  required
-                  value={pixKey}
-                  onChange={(e) => setPixKey(e.target.value)}
-                  placeholder={
-                    pixKeyType === "CPF"
-                      ? "Digite seu CPF (ex: 000.000.000-00)"
-                      : pixKeyType === "TELEFONE"
-                      ? "Digite seu Celular/WhatsApp com DDD"
-                      : pixKeyType === "EMAIL"
-                      ? "Digite seu e-mail cadastrado no Pix"
-                      : "Cole sua chave Pix aleatória (EVP)"
-                  }
-                  className="w-full px-3 py-2 bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-800 rounded-xl text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
-                />
+                {/* Código Pix Copia e Cola */}
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-neutral-400 block">
+                    Código Pix Copia e Cola (R$ {totalAmount.toFixed(2).replace(".", ",")})
+                  </label>
+                  <input
+                    type="text"
+                    readOnly
+                    value={pixCopyPasteCode}
+                    onFocus={(e) => e.target.select()}
+                    aria-label="Código Pix Copia e Cola"
+                    className="w-full px-3 py-2 bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-800 rounded-xl font-mono text-[11px] font-semibold text-slate-800 dark:text-emerald-200 focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleCopyPixCode}
+                    className={`w-full py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98] border ${
+                      copiedPixCode
+                        ? "bg-emerald-700 text-white border-emerald-600"
+                        : "bg-white hover:bg-emerald-50 dark:bg-neutral-900 dark:hover:bg-emerald-950/60 text-[#0E7A3E] dark:text-[#10B981] border-emerald-300 dark:border-emerald-700/80"
+                    }`}
+                  >
+                    {copiedPixCode ? (
+                      <>
+                        <Check className="w-4 h-4" />
+                        <span>Código Pix Copia e Cola Copiado!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Copiar Pix Copia e Cola</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 <p className="text-[10px] text-slate-600 dark:text-neutral-400 leading-tight">
-                  Sua chave é necessária para identificação do pedido e pagamento imediato caso você tire uma cota premiada ou ganhe o prêmio principal.
+                  Copie a chave Pix ou o código Copia e Cola acima, cole no app do seu banco para pagar{" "}
+                  <strong className="text-slate-900 dark:text-white">
+                    R$ {totalAmount.toFixed(2).replace(".", ",")}
+                  </strong>{" "}
+                  e clique em Participar do Sorteio para registrar seu pedido.
                 </p>
               </div>
 

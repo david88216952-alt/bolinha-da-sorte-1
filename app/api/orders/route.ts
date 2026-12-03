@@ -31,12 +31,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!pixKey || !pixKey.trim()) {
-      return NextResponse.json(
-        { error: "Por favor, informe sua chave Pix (CPF, telefone, e-mail ou chave aleatória) antes de gerar o pagamento." },
-        { status: 400 }
-      );
-    }
+    const normalizedPixKey = typeof pixKey === "string" && pixKey.trim() ? pixKey.trim() : null;
 
     const campaign = await prisma.campaign.findUnique({
       where: { id: campaignId },
@@ -67,7 +62,7 @@ export async function POST(request: Request) {
         paymentStatus: "PENDING",
         pixQrCode: "",
         pixCopyPaste: "",
-        pixKey: pixKey.trim(),
+        pixKey: normalizedPixKey,
         externalPaymentId: "",
         expiresAt: new Date(Date.now() + 15 * 60 * 1000), // 15 minutos de reserva
       },
@@ -84,7 +79,7 @@ export async function POST(request: Request) {
         amount: totalAmount,
         buyerName: userDb?.fullName || user.fullName,
         buyerEmail: userDb?.email || user.email,
-        buyerCpf: userDb?.cpf || (pixKey.includes("@") ? "" : pixKey),
+        buyerCpf: userDb?.cpf || (normalizedPixKey && !normalizedPixKey.includes("@") ? normalizedPixKey : ""),
         buyerPhone: userDb?.phone,
         description: `Pedido ${initialOrder.id.slice(0, 8)} - ${campaign.title}`,
         baseUrl,
